@@ -15,6 +15,7 @@ from lattice.ui.empty import EmptyState
 from lattice.ui.export_dialog import ExportDialog, ExportError, run_export_dialog
 from lattice.ui.looks import Look, LookCell, LookGallery
 from lattice.ui.preset_indicator import PresetIndicator
+from lattice.ui.renderer_panel import RendererPanel
 from lattice.ui.worker import (
     MAX_SOURCE_SIDE,
     PREVIEW_MAX_SIDE,
@@ -47,6 +48,7 @@ __all__ = [
     "PreviewCanvas",
     "PreviewResult",
     "RenderResult",
+    "RendererPanel",
     "RenderWorker",
     "oversize_message",
     "preview_proxy",

@@ -1,8 +1,12 @@
-"""Renderer panel: every registered renderer, with the option form of the selected one.
+"""Shared renderer panel: every registered renderer, with the option form of its options.
+
+One widget for the whole suite — the Glyph, Dither and Glitch windows all show it (D5), so it
+lives in ``lattice/ui`` and imports the shared option metadata of
+``lattice.renderers.options`` rather than any mode's copy.
 
 The selector's list is ``lattice.cell.list_renderers()``, never a table, so a renderer
 added to the core becomes selectable here without touching this module (L12 accept). The
-option form is built from ``lattice.modes.glyph.options``: one widget per declared option, at its
+option form is built from that shared table: one widget per declared option, at its
 default; a renderer this table does not name shows an honest "no option" line.
 
 A text option is committed only when its value is usable (``options.valid``): a half-typed
@@ -26,7 +30,7 @@ from PySide6.QtWidgets import (
 )
 
 from lattice.cell import list_renderers
-from lattice.modes.glyph import options as option_tools
+from lattice.renderers import options as option_tools  # shared table, never a mode's copy
 
 BAD_EDIT_STYLE = "QLineEdit { border: 1px solid #ff5555; }"
 

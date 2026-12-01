@@ -62,7 +62,7 @@ class _FakeClient:
 
 CLI_MODULES = ("__init__", "__main__", "cli", "document", "hosts", "options", "presets")
 GUI_MODULES = ("actions", "app", "bridge_actions", "bridge_controller", "export_actions",
-               "palette_panel", "preset_panel", "renderer_panel", "rendering", "window")
+               "palette_panel", "preset_panel", "rendering", "window")
 BLOCKER = """import sys, importlib.abc
 class Refuse(importlib.abc.MetaPathFinder):
     def find_spec(self, name, path=None, target=None):

@@ -9,6 +9,7 @@ dot, empty state) with an offscreen smoke test.
 from __future__ import annotations
 
 import ast
+import importlib.util
 import os
 import subprocess
 import sys
@@ -42,6 +43,7 @@ from lattice.ui import (  # noqa: E402
     PresetIndicator,
     PreviewCanvas,
     PreviewResult,
+    RendererPanel,
     RenderWorker,
     oversize_message,
     preview_proxy,
@@ -560,3 +562,29 @@ def test_shared_widgets_smoke(qapp: QApplication, tmp_path: Path) -> None:
     for widget in (canvas, gallery, dialog, dot, empty, indicator):
         widget.close()
     QApplication.processEvents()
+
+
+# --- accept: one renderer panel for the three modes (D5) -----------------------------
+
+
+def test_renderer_panel_is_shared() -> None:
+    """There is one renderer panel class, defined by the shared package alone (D5).
+
+    Glyph used to own a ``renderer_panel`` module; the widget moved to ``lattice/ui`` and no
+    compatibility copy is left behind, so the mode cannot drift back to a second definition.
+    """
+    panel = RendererPanel
+    assert isinstance(panel, type)
+    assert panel.__module__ == "lattice.ui.renderer_panel"
+    assert importlib.util.find_spec("lattice.modes.glyph.renderer_panel") is None
+
+
+def test_renderer_panel_offers_every_renderer(qapp: QApplication) -> None:
+    """The selector lists exactly the renderers the core registers, never a table."""
+    from lattice.cell import list_renderers
+
+    panel = RendererPanel()
+    try:
+        assert panel.renderers() == list_renderers()
+    finally:
+        panel.close()

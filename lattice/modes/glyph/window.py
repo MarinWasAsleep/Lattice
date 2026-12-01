@@ -43,7 +43,6 @@ from lattice.modes.glyph.document import DocumentError, load_image
 from lattice.modes.glyph.export_actions import ExportController
 from lattice.modes.glyph.palette_panel import PalettePanel
 from lattice.modes.glyph.preset_panel import PresetPanel
-from lattice.modes.glyph.renderer_panel import RendererPanel
 from lattice.pipeline import PipelineSpec
 from lattice.types import Image
 from lattice.ui import (
@@ -51,6 +50,7 @@ from lattice.ui import (
     EmptyState,
     PresetIndicator,
     PreviewCanvas,
+    RendererPanel,
     RenderWorker,
     oversize_message,
     preview_proxy,

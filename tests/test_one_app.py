@@ -196,7 +196,7 @@ def test_switching_renderer_leaves_no_ghost_widgets(qapp: QApplication) -> None:
     Switching renderer three times stacked three sets of them: two "Background" labels and a
     ghost field over the ramp. The screen showed it; nothing in the suite did.
     """
-    from lattice.modes.glyph.renderer_panel import RendererPanel
+    from lattice.ui.renderer_panel import RendererPanel
 
     panel = RendererPanel()
     selector = panel.selector
