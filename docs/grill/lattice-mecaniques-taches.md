@@ -224,7 +224,7 @@ Tâches parallélisables (fichiers distincts, aucun conflit) : 6.1, 6.2, 6.3, 6.
 ### 6.3 `lattice/effects/wipe.py`
 - Objectif : `alpha = clamp((progress − proj(x,y,θ))/feather, 0, 1)`.
 - Critères :
-  - [ ] `progress = 0` → tout masqué, `progress = 1` → rien de masqué ;
+  - [ ] `progress = 0` → image intacte, `progress = 1` → couleur partout (un fondu directionnel, pas une révélation : elle appartient à l'animation d'un changement de mode) ;
   - [ ] `feather = 0` donne un front net (test sur deux pixels voisins).
 
 ### 6.4 `lattice/effects/cell_displace.py`
