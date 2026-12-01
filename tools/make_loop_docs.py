@@ -31,7 +31,7 @@ import lattice.dither  # noqa: E402, F401  (registers the algorithms the specs n
 import lattice.effects  # noqa: E402, F401  (registers the effects the specs name)
 from lattice.animation import export_gif, render_loop  # noqa: E402
 from lattice.pipeline import EffectInstance, PaletteSpec, PipelineSpec  # noqa: E402
-from lattice.types import Image, RGB8  # noqa: E402
+from lattice.types import RGB8, Image  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "00-source.jpg"
