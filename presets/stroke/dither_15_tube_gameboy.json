@@ -1,0 +1,64 @@
+{
+  "app": "dither",
+  "effects": [],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "A pipe of 16 concentric bands across a 48 px ribbon, lit from 110 degrees: dark along one edge, bright near the other, the specular off centre.",
+    "name": "dither_15_tube_gameboy",
+    "tags": [
+      "dither",
+      "stroke",
+      "tube",
+      "cylinder",
+      "gameboy"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "extract_method": "kmeans",
+    "locked": false,
+    "locked_colours": [],
+    "name": "gameboy",
+    "order": [],
+    "source": "integrated"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "stroke",
+    "style": {
+      "bands": 16,
+      "light_direction": 110,
+      "width": 24
+    }
+  },
+  "seed": 16,
+  "version": 3
+}

@@ -6,8 +6,8 @@ renderer, a geometry or a palette shows up as a named key instead of as a silent
 
 Two families of case are captured:
 
-* the presets of `presets/placement/`, rendered through the real preset reader, so the file
-  follows the presets rather than a private description of them;
+* the presets of `presets/placement/` and `presets/stroke/`, rendered through the real preset
+  reader, so the file follows the presets rather than a private description of them;
 * every renderer registered in the core, rendered at its declared defaults through one fixed
   dither spec, so a newly registered renderer cannot land without a digest.
 
@@ -43,7 +43,7 @@ from lattice.types import RGB8  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "tests" / "data" / "render_baseline.json"
 SOURCE = ROOT / "tests" / "data" / "baseline" / "source.png"
-PLACEMENT_DIR = ROOT / "presets" / "placement"
+PRESET_DIRS = (ROOT / "presets" / "placement", ROOT / "presets" / "stroke")
 EMPTY = "-"
 FIXED_PIXEL_SIZE = 2
 FIXED_ALGORITHM = "threshold"
@@ -87,8 +87,17 @@ def _preset_case(path: Path, source: np.ndarray) -> tuple[str, str]:
 
 
 def preset_paths() -> list[Path]:
-    """Return the placement presets, sorted, so a capture is reproducible."""
-    return sorted(PLACEMENT_DIR.glob("*.json")) if PLACEMENT_DIR.is_dir() else []
+    """Return every captured preset, sorted, so a capture is reproducible.
+
+    A preset's key is `<renderer>|<placement>|<palette>`, and a renderer without a `placement`
+    option contributes `-`: a preset of such a renderer must therefore not use the palette of
+    the fixed renderer case below, or its digest would replace that one instead of adding to it
+    (`presets/stroke/README.md` says which palettes those are).
+    """
+    return sorted(
+        path for directory in PRESET_DIRS if directory.is_dir()
+        for path in directory.glob("*.json")
+    )
 
 
 def capture() -> dict[str, str]:

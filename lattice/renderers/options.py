@@ -118,6 +118,30 @@ _PLACED = (
     OptionSpec("seed", "Seed", "int", 0, minimum=0, maximum=2**31 - 1),
 )
 
+_STROKE = (
+    OptionSpec("bands", "Bands", "int", 40, minimum=2, maximum=100,
+               hint="concentric bands across the ribbon, 2 to 100"),
+    OptionSpec("light_direction", "Light direction", "float", 135.0, minimum=0.0, maximum=360.0,
+               step=5.0, hint="degrees; 135 lights a 45-degree segment square on"),
+    OptionSpec(
+        "colour_type", "Colour type", "choice", "lit", choices=("lit", "cylinder"),
+        hint="lit = §A.8 type 0 with its specular, cylinder = type 3",
+    ),
+    OptionSpec("light_effect", "Light effect", "bool", True,
+               hint="off = the plain ramp, no highlight"),
+    OptionSpec("base_colour", "Base colour", "colour", "#c0c0c0", hint="#rrggbb"),
+    OptionSpec("bg", "Background", "colour", "#000000", hint="#rrggbb"),
+    OptionSpec("width", "Width", "float", 8.0, minimum=1.0, maximum=64.0, step=1.0,
+               hint="the ribbon's half-width, in pixels"),
+    OptionSpec("profile", "Width profile", "choice", "constant",
+               choices=("constant", "linear", "inverse"),
+               hint="§A.7's three profiles along the line"),
+    OptionSpec("line_type", "Dash type", "int", 0, minimum=0, maximum=6,
+               hint="0 = solid, 1 = zigzag, 2 = wave; §A.7 prints those three"),
+    OptionSpec("dot_type", "Dot profile", "int", 0, minimum=0, maximum=6,
+               hint="0 = none; §A.7's six dot profiles otherwise"),
+)
+
 OPTIONS: dict[str, tuple[OptionSpec, ...]] = {
     "pixel": (),
     "glyph_ramp": _RAMP,
@@ -128,6 +152,7 @@ OPTIONS: dict[str, tuple[OptionSpec, ...]] = {
     "half_block": _BITMASK,
     "text": _TEXT,
     "placed": _PLACED,
+    "stroke": _STROKE,
 }
 
 

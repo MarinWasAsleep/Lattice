@@ -32,4 +32,5 @@ from lattice.renderers.bitmask import register_bitmask_renderers  # noqa: E402, 
 from lattice.renderers.glyph_ramp import GlyphRampRenderer as GlyphRampRenderer  # noqa: E402
 from lattice.renderers.glyph_shape import GlyphShapeRenderer  # noqa: E402  (L7 glyph_shape self-registers on import)
 from lattice.renderers.placed import PlacedRenderer as PlacedRenderer  # noqa: E402  (3.1 placed self-registers on import)
+from lattice.renderers.stroke import StrokeRenderer as StrokeRenderer  # noqa: E402  (5.2 stroke self-registers on import)
 from lattice.renderers.text import TextRenderer as TextRenderer  # noqa: E402  (L9 text self-registers on import)
