@@ -95,6 +95,11 @@ proposé le 2026-12-01, grillé en mode B.
   fichier **neuf** `tests/data/render_baseline.json` ; ne pas prétendre réutiliser l'existant.
 - **Fichiers** : `tests/test_placement.py`, `tests/data/render_baseline.json`,
   `tests/test_cli_parity.py` (étendu).
+- **Rectificatif du 2026-12-01, après le premier passage en CI** : le digest n'est pas un sha256
+  des octets mais d'une copie quantifiée à 4/255. Un rendu ombré dépend de la libm de la
+  plateforme (`sin`, `pow` diffèrent d'un bit entre glibc), et un sha exact a échoué en CI sur
+  `stroke|-|gameboy` alors que l'image n'avait pas bougé. Le quantum garde tout écart visible
+  (un pas de palette vaut 255) et jette le bruit de dernier bit.
 - **Réversible ?** oui — un digest se régénère, à condition de savoir pourquoi il a changé.
 
 ### D7 — Livraison : 1.1.0, un commit par vague, aucun tag sans accord

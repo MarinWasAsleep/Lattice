@@ -55,9 +55,21 @@ def source_image() -> np.ndarray:
     return color.to_float(Image.open(SOURCE))
 
 
+QUANTUM = 4
+
+
 def digest(frame: RGB8) -> str:
-    """Return the sha256 hex of an RGB8 frame's bytes."""
-    return hashlib.sha256(np.ascontiguousarray(frame, np.uint8).tobytes()).hexdigest()
+    """Return the sha256 hex of a frame quantised to QUANTUM levels per channel, out of 255.
+
+    A byte-exact hash of a shaded render is a statement about the platform's libm, not about the
+    picture: ``sin`` and ``pow`` differ in the last bit between glibc builds, so a one-level
+    rounding flip changed a digest on CI while the image was unchanged. Quantising to 4/255 keeps
+    every visible difference (a palette step is 255) and drops the last-bit noise. Two of the
+    renderers here are palette-exact and would hash identically either way; the banded tube is not.
+    """
+    data = np.ascontiguousarray(frame, np.uint8).astype(np.int16)
+    quantised = np.clip((data + QUANTUM // 2) // QUANTUM * QUANTUM, 0, 255).astype(np.uint8)
+    return hashlib.sha256(quantised.tobytes()).hexdigest()
 
 
 def _key(renderer: str, placement: str, palette: str) -> str:

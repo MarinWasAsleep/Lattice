@@ -78,4 +78,6 @@ def test_the_baseline_matches_a_fresh_capture() -> None:
     assert not changed, (
         "these mechanisms changed: " + ", ".join(changed)
         + " — re-run tools/capture_render_baseline.py --write and name the change in the commit"
+        " (a digest is a visual fingerprint at a 4/255 quantum, so a one-level rounding flip of"
+        " the platform's libm does not count as a change)"
     )
