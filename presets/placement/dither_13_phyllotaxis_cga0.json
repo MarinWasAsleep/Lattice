@@ -1,0 +1,63 @@
+{
+  "app": "dither",
+  "effects": [],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "Sunflower packing of CGA discs on the golden angle.",
+    "name": "dither_13_phyllotaxis_cga0",
+    "tags": [
+      "dither",
+      "placed",
+      "phyllotaxis",
+      "cga"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "extract_method": "kmeans",
+    "locked": false,
+    "locked_colours": [],
+    "name": "cga_0_high",
+    "order": [],
+    "source": "integrated"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "placed",
+    "style": {
+      "instance_scale": 0.4,
+      "placement": "phyllotaxis",
+      "shape": "circle"
+    }
+  },
+  "seed": 14,
+  "version": 3
+}

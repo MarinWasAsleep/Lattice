@@ -93,6 +93,31 @@ _TEXT = (
     OptionSpec("seed", "Seed", "int", 0, minimum=0, maximum=9999),
 )
 
+_PLACED = (
+    OptionSpec(
+        "placement", "Placement", "choice", "spiral",
+        choices=("spiral", "brick", "weave", "phyllotaxis", "path"),
+        hint="the geometry that spaces the instances",
+    ),
+    OptionSpec(
+        "shape", "Shape", "choice", "square", choices=("square", "circle", "glyph"),
+        hint="glyph = one character per instance",
+    ),
+    OptionSpec("glyph", "Glyph", "text", "●", hint="only read by shape=glyph"),
+    OptionSpec("spacing", "Spacing", "float", 0.0, minimum=0.0, maximum=20.0, step=0.5),
+    OptionSpec("ring_offset", "Ring offset", "float", 0.0, minimum=-50.0, maximum=100.0,
+               step=1.0, hint="spiral only, in degrees of winding"),
+    OptionSpec("pattern_offset", "Pattern offset", "float", 1.0, minimum=0.3, maximum=1.5,
+               step=0.05, hint="spiral only, widens the angular step"),
+    OptionSpec("instance_scale", "Instance scale", "float", 1.0, minimum=0.25, maximum=3.0,
+               step=0.05, hint="instance box, in cells"),
+    OptionSpec("jitter", "Jitter", "float", 0.0, minimum=0.0, maximum=0.5, step=0.01,
+               hint="fraction of the instance box"),
+    OptionSpec("keep_upright", "Keep upright", "bool", False),
+    OptionSpec("bg", "Background", "colour", "#000000", hint="#rrggbb"),
+    OptionSpec("seed", "Seed", "int", 0, minimum=0, maximum=2**31 - 1),
+)
+
 OPTIONS: dict[str, tuple[OptionSpec, ...]] = {
     "pixel": (),
     "glyph_ramp": _RAMP,
@@ -102,6 +127,7 @@ OPTIONS: dict[str, tuple[OptionSpec, ...]] = {
     "quadrant": _BITMASK,
     "half_block": _BITMASK,
     "text": _TEXT,
+    "placed": _PLACED,
 }
 
 

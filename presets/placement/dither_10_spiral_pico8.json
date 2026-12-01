@@ -1,0 +1,63 @@
+{
+  "app": "dither",
+  "effects": [],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "Archimedean spiral of PICO-8 dots: the trame stops being a grid.",
+    "name": "dither_10_spiral_pico8",
+    "tags": [
+      "dither",
+      "placed",
+      "spiral",
+      "pico8"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "extract_method": "kmeans",
+    "locked": false,
+    "locked_colours": [],
+    "name": "pico8",
+    "order": [],
+    "source": "integrated"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "placed",
+    "style": {
+      "instance_scale": 0.5,
+      "placement": "spiral",
+      "shape": "circle"
+    }
+  },
+  "seed": 11,
+  "version": 3
+}

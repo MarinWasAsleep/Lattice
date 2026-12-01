@@ -1,0 +1,16 @@
+{
+  "braille|-|grey_8": "ec454a02a75133a3b0c9c997918567b95f953ac6bd41c71907ed42a0afeed650",
+  "glyph_ramp|-|grey_8": "da6f46451ca3f10174af9258f24d3668c72521a8189ad8647ac99c9dd9269a71",
+  "glyph_shape|-|grey_8": "58b0042279edf2fff48d402dcaeee59b7c9147cc8379784cc6ea14b6837368ae",
+  "half_block|-|grey_8": "ec454a02a75133a3b0c9c997918567b95f953ac6bd41c71907ed42a0afeed650",
+  "pixel|-|grey_8": "13dc525c7e8c0fe23cdac1945a051b7304e0194e1266cd106575a61ac057dfbf",
+  "placed|-|grey_8": "b9420afb704046984c864cf8dfca98da83cdd55b2807312e65cf199cdbe32ad6",
+  "placed|brick|gameboy": "5646a3b1f8b446a3eed7e875437eda44c89e4945f5a968cb2496bd036c3bf8a8",
+  "placed|path|grey_8": "4d2dca2c2653bdbce3a5c2e4e88e1024510f78dca6b624fe076aec1d34166d18",
+  "placed|phyllotaxis|cga_0_high": "7baf0ae8698ed7f2f14ac6181dc8269b97624ee0629ca9ce0d9879b1004c400e",
+  "placed|spiral|pico8": "b9e1707a52b24b8c8e58ffecc2f796ac40795746d28ad01eaafec56c26881b85",
+  "placed|weave|ega": "b431168b2335878667b936bf76b360fdfc2af52ac4801c4dcd253316af00f9d0",
+  "quadrant|-|grey_8": "ec454a02a75133a3b0c9c997918567b95f953ac6bd41c71907ed42a0afeed650",
+  "sextant|-|grey_8": "ec454a02a75133a3b0c9c997918567b95f953ac6bd41c71907ed42a0afeed650",
+  "text|-|grey_8": "f7d64f21546b3f7bab423b7b3e3b66df9731b05d63370af01a416a10068fbaf1"
+}
