@@ -1,9 +1,15 @@
-"""Smoke d'installation Lattice : prouve le demarrage GUI, le CLI et le chargement d'image.
+"""Installation smoke test of Lattice: console script, window, and image loading.
 
-Tout tourne en mode Qt ``offscreen`` : aucun écran n'est requis. Le GUI est
-considéré ouvert quand le journal nommé « … window shown » apparaît ; le
-chargement d'image est vérifié en instanciant chaque fenêtre et en lui donnant
-un PNG déterministe. Sortie JSON, code 1 avec une ligne nommée en cas d'échec.
+Everything runs under Qt's ``offscreen`` platform, so no screen is needed. The window counts as
+open when its "window shown" log line appears; image loading is checked by building each mode's
+window and handing it a deterministic PNG. One line per check, JSON on demand, and exit code 1
+with one named line per failure.
+
+Nothing about the layout is restated here: the tool asks ``pyproject.toml`` how Lattice is
+entered (the manifest is the single place that declares it) and ``lattice.window`` which window
+a mode owns. The copy it used to keep went stale for three releases -- it still launched
+``lattice_dither`` / ``lattice_glyph`` / ``lattice_glitch`` long after the unification deleted
+those packages -- and a smoke test that names module paths itself can only fail that way.
 """
 
 from __future__ import annotations
@@ -16,13 +22,29 @@ import sys
 import tempfile
 import threading
 import time
+import tomllib
 from pathlib import Path
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 APPS: tuple[str, ...] = ("dither", "glyph", "glitch")
 GUI_TIMEOUT = 10.0
+
+# Log fragment the window writes once it is up. Not the whole line: the application prefixes it
+# with its version, and the tool wants the event, not the wording of one release.
+SHOWN = "window shown"
+
+# The two tables of pyproject.toml that declare the entry points, and one display-free verb per
+# mode: Dither's command line has no `presets` verb, the other two do.
+CONSOLE_TABLE = "scripts"
+GUI_TABLE = "gui-scripts"
+CLI_VERBS: dict[str, tuple[str, ...]] = {
+    "dither": ("--help",),
+    "glyph": ("presets", "list"),
+    "glitch": ("presets", "list"),
+}
 
 
 def _python() -> str:
@@ -41,15 +63,43 @@ def _run(argv: list[str], timeout: float = 20.0) -> tuple[int, str]:
     return (done.returncode, (done.stdout or "") + (done.stderr or ""))
 
 
+def _declared(group: str) -> dict[str, str]:
+    """Return one entry-point table of ``pyproject.toml``, as script name -> module.
+
+    ``"lattice": "lattice.cli:main"`` becomes ``{"lattice": "lattice.cli"}``: the module is what
+    ``python -m`` runs, which works whether the distribution is installed or run from the tree.
+    """
+    manifest = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    targets: dict[str, str] = manifest["project"][group]
+    return {name: target.split(":", 1)[0].strip() for name, target in targets.items()}
+
+
+def _entry_point(group: str) -> str:
+    """Return the module of the single entry point `group` declares.
+
+    Lattice ships one console script and one window script, so "the" entry point is exact. A
+    manifest that declares several is a failure the report names, not a choice the tool makes.
+    """
+    modules = _declared(group)
+    if len(modules) != 1:
+        raise LookupError(f"pyproject.toml declares {len(modules)} {group}: {sorted(modules)}")
+    return next(iter(modules.values()))
+
+
+def _all_failed(detail: str) -> dict[str, Any]:
+    """Report every app as failed with one detail, for a check that could not even start."""
+    return {app: {"ok": False, "detail": detail} for app in APPS}
+
+
 def check_cli(python: str) -> dict[str, Any]:
-    """Return one CLI result per app, using a display-free verb."""
-    commands = {
-        "dither": [python, "-m", "lattice.modes.dither.cli", "--help"],
-        "glyph": [python, "-m", "lattice.modes.glyph", "presets", "list"],
-        "glitch": [python, "-m", "lattice.modes.glitch", "presets", "list"],
-    }
+    """Run the declared console script once per mode, with a display-free verb."""
+    try:
+        module = _entry_point(CONSOLE_TABLE)
+    except (OSError, KeyError, LookupError, ValueError) as exc:
+        return _all_failed(f"{type(exc).__name__}: {exc}")
     results: dict[str, Any] = {}
-    for app, argv in commands.items():
+    for app in APPS:
+        argv = [python, "-m", module, app, *CLI_VERBS[app]]
         code, output = _run(argv)
         results[app] = {
             "ok": code == 0,
@@ -60,71 +110,88 @@ def check_cli(python: str) -> dict[str, Any]:
     return results
 
 
-def check_gui(python: str) -> dict[str, Any]:
-    """Launch each app offscreen and wait for its named 'window shown' log line."""
-    results: dict[str, Any] = {}
-    for app in APPS:
-        env = dict(os.environ, QT_QPA_PLATFORM="offscreen", PYTHONUNBUFFERED="1")
-        marker = f"Lattice {app.capitalize()} window shown"
-        lines: list[str] = []
-        try:
-            proc = subprocess.Popen(
-                [python, "-m", f"lattice_{app}"],
-                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                text=True, env=env,
-            )
-        except OSError as exc:
-            results[app] = {"ok": False, "detail": str(exc)}
-            continue
-        assert proc.stdout is not None
-        sink = lines
+def _await_marker(proc: subprocess.Popen[str], marker: str, timeout: float) -> list[str]:
+    """Collect the output of proc until `marker` appears, it stops, or timeout; then stop it.
 
-        def read(pipe: Any = proc.stdout, out: list[str] = sink) -> None:
+    The process is always terminated, and killed if it lingers: a smoke test must not leave a
+    window running behind it.
+    """
+    lines: list[str] = []
+    pipe = proc.stdout
+    if pipe is not None:
+        def read() -> None:
             for line in pipe:
-                out.append(line.rstrip())
+                lines.append(line.rstrip())
 
         threading.Thread(target=read, daemon=True).start()
-        deadline = time.monotonic() + GUI_TIMEOUT
-        while time.monotonic() < deadline and proc.poll() is None:
-            if any(marker in line for line in lines):
-                break
-            time.sleep(0.05)
-        shown = any(marker in line for line in lines)
-        crashed = any("Traceback" in line for line in lines)
-        proc.terminate()
-        try:
-            proc.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        results[app] = {
-            "ok": shown and not crashed,
-            "marker": marker,
-            "detail": lines[-1] if lines else "no output",
-        }
-    return results
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline and proc.poll() is None:
+        if any(marker in line for line in lines):
+            break
+        time.sleep(0.05)
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+    return lines
+
+
+def check_gui(python: str) -> dict[str, Any]:
+    """Open Lattice offscreen and report, per mode, that its window came up.
+
+    Since the unification the three modes are three tabs of one application, whose window builds
+    every mode window before it shows itself: one launch is what proves each mode's GUI, and it
+    starts the very window a user starts. A mode that cannot build takes the application down,
+    so every row here fails and the image check below names the mode at fault.
+    """
+    try:
+        module = _entry_point(GUI_TABLE)
+    except (OSError, KeyError, LookupError, ValueError) as exc:
+        return _all_failed(f"{type(exc).__name__}: {exc}")
+    env = dict(os.environ, QT_QPA_PLATFORM="offscreen", PYTHONUNBUFFERED="1")
+    try:
+        proc = subprocess.Popen(
+            [python, "-m", module],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, env=env,
+        )
+    except OSError as exc:
+        return _all_failed(str(exc))
+    lines = _await_marker(proc, SHOWN, GUI_TIMEOUT)
+    shown = any(SHOWN in line for line in lines)
+    crashed = any("Traceback" in line for line in lines)
+    detail = lines[-1] if lines else "no output"
+    return {
+        app: {"ok": shown and not crashed, "marker": SHOWN, "detail": detail} for app in APPS
+    }
 
 
 def _image_check_one(app: str, path: Path) -> dict[str, Any]:
-    """Instantiate one app's window, load path, and report whether it adopted it."""
-    try:
-        if app == "dither":
-            from lattice.modes.dither.ui.main_window import MainWindow
+    """Build one mode's window, hand it path, and report whether the window adopted it.
 
-            window = MainWindow()
+    ``lattice.window.build_mode_window`` is what the application itself uses to open a mode, so
+    the tool never needs to know where a mode keeps its window class.
+    """
+    try:
+        from lattice.window import build_mode_window
+
+        window = build_mode_window(app)
+        opener = getattr(window, "open_path", None)
+        if opener is None:
+            # Dither's window routes file loading through its command controller.
             window.commands.open_path(str(path))
-            ok = getattr(window, "source", None) is not None
+            adopted = getattr(window, "source", None) is not None
         else:
-            module = __import__(f"lattice_{app}.window", fromlist=["MainWindow"])
-            window = module.MainWindow()
-            ok = bool(window.open_path(path)) and getattr(window, "source", None) is not None
+            adopted = bool(opener(path)) and getattr(window, "source", None) is not None
         window.close()
-        return {"ok": bool(ok), "detail": "image adopted as window source"}
+        return {"ok": adopted, "detail": "image adopted as window source"}
     except Exception as exc:  # noqa: BLE001 - verification tool reports, never crashes
         return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"}
 
 
 def image_check() -> dict[str, Any]:
-    """Load a deterministic PNG into all three windows inside one offscreen Qt app."""
+    """Load a deterministic PNG into all three mode windows inside one offscreen Qt app."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PIL import Image
     from PySide6.QtWidgets import QApplication
@@ -141,7 +208,7 @@ def image_check() -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the smoke checks, print JSON, and exit 1 naming the first failing item."""
+    """Run the smoke checks, print the report, and exit 1 naming every failing item."""
     parser = argparse.ArgumentParser(prog="smoke_install.py")
     parser.add_argument("--image-check", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--json", action="store_true", help="print only JSON")
@@ -160,13 +227,16 @@ def main(argv: list[str] | None = None) -> int:
         "image": {},
     }
     code, output = _run([python, str(Path(__file__).resolve()), "--image-check"], timeout=60)
-    if code == 0:
+    lines = output.strip().splitlines()
+    if code == 0 and lines:
         try:
-            report["image"] = json.loads(output.strip().splitlines()[-1])
-        except (ValueError, IndexError):
-            report["image"] = {"error": "child produced no JSON"}
+            report["image"] = json.loads(lines[-1])
+        except ValueError:
+            report["image"] = _all_failed("image check produced no JSON")
     else:
-        report["image"] = {"error": output.strip().splitlines()[-1:] or f"exit {code}"}
+        # One child check feeds three rows: if it never got as far as its JSON, every row says
+        # why, instead of three bare FAILs.
+        report["image"] = _all_failed(lines[-1] if lines else f"image check exited {code}")
 
     failures = [
         f"{section}:{app}"
