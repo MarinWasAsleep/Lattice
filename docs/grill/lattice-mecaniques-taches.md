@@ -1,5 +1,25 @@
 # Mécaniques réutilisables — arbre de tâches
 
+**État au 2026-12-01 : huit vagues livrées, version 1.1.0, aucun tag ni binaire (D7).**
+
+| Vague | Commit | Preuve |
+|---|---|---|
+| 1 — socle partagé | `6e80d6c` | table et panneau sortis de Glyph, 2341 tests |
+| 2 — géométrie | `cfe0a25` | 20 tests chiffrés contre `MECANIQUES.md`, D8 consigne la contradiction |
+| 3 — renderer `placed` | `3651365` | 5 presets, 24 tests, palette tenue (NEAREST) |
+| 6 — quatre effets | `3546dc1` | 40 tests, i18n FR, 21 effets au registre |
+| 4 — panneau dans les fenêtres | `e0beae9` | 8 tests UI, fenêtre mesurée à 1280×800 |
+| 5 — renderer `stroke` | `cca6781` | rampe 0,20 → 1,157, pic bande 33, 78 tests |
+| 7 — documentation | `c22d639` | README, 2 GIF reproductibles, D9 prouvée |
+| 8 — livraison | `00827dd` | 1.1.0, reçu, smoke test réparé |
+
+Dernier état des gates : `ruff` propre, **2537 passed, 2 skipped**, `contract OK`,
+`unchanged: 17 digests`, `VERSION CHECK OK`, `SMOKE OK`.
+
+Reste à décider par l'utilisateur : taguer, construire et publier des binaires 1.1.0 (D7 l'interdit
+sans accord), et les mécaniques hors périmètre (Picture Frame, 33 groupes de symétrie, recettes PSD
+`C.1`/`C.2`).
+
 Décisions : `docs/grill/2026-12-01-lattice-mecaniques.md`. Vocabulaire : `docs/grill/GLOSSAIRE.md`.
 
 Règle de vague : une vague se termine livrable — suite verte, `ruff`, `tools/check_contract.py`,

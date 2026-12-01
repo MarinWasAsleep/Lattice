@@ -121,6 +121,19 @@ proposé le 2026-12-01, grillé en mode B.
 - **Fichiers** : `lattice/placement.py`, `tests/test_placement.py`.
 - **Réversible ?** oui — une ligne, si le corpus d'origine est rouvert.
 
+### D9 — Aucun axe d'animation nouveau : `param` suffit
+
+- **Question** : les mécaniques qui s'animent (progression du wipe, phase de la tuile, `cells` du déplacement)
+  demandent-elles des axes `progress` et `phase` dans `lattice/axes.py` ?
+- **Réponse** : non. L'axe `param` fait déjà varier n'importe quel paramètre numérique d'effet de A à B puis
+  retour, ce qui couvre les trois cas. Un axe dédié à un paramètre nommé serait un doublon, et `axes.py` existe
+  parce qu'une liste dupliquée avait déjà perdu `param` entre le moteur et deux interfaces.
+- **Conséquence** : `axes.py` ne change pas. La tâche 7.1 de l'arbre se réduit à vérifier que la CLI expose bien
+  `param` pour un effet arbitraire, et à le prouver par une boucle réelle.
+- **Fichiers** : `lattice/axes.py` (inchangé), `lattice/modes/glitch/cli.py` (vérification).
+- **Réversible ?** oui — ajouter un axe plus tard ne casse aucun preset, puisque le style de boucle n'est pas
+  sérialisé.
+
 ## Hypothèses prises sans réponse
 
 | Hypothèse | Pourquoi | Comment la contester |
