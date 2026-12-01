@@ -106,6 +106,21 @@ proposé le 2026-12-01, grillé en mode B.
 - **Fichiers** : `pyproject.toml`, `lattice/__init__.py`, `README.md`, `docs/`, `CHANGELOG`.
 - **Réversible ?** oui pour les commits ; non pour une publication, d'où l'interdiction de taguer.
 
+### D8 — La spirale de `MECANIQUES.md` se contredit ; on retient la lecture « + »
+
+- **Question** : la formule imprimée en §A.3 ne reproduit pas les chiffres que le même document a
+  mesurés. Laquelle croire ?
+- **Réponse** : la lecture `360 / (2π · (|r| + H/2) / (W + patternOffset))`. Mesuré le 2026-12-01,
+  W = H = 40, ringOffset = 0 : 529 instances, r final 499,999, écarts moyens 30,78 / 36,55 / 39,02 px
+  avec les bornes imprimées (26,6–33,1 / 35,3–37,3 / 38,5–39,4 contre 27,3–33,1 / 35,4–37,4 /
+  38,5–39,4). La lecture imprimée (`r − H/2`) donne 452 instances et des écarts de 64,4 / 47,0 /
+  43,3 px, c'est-à-dire l'inverse de la prose du document (« se resserre près du centre »).
+- **Conséquence** : deux chiffres du document sont abandonnés : le pas angulaire initial de 241°
+  (qui appartient à la lecture écartée) et « 13,3 tours » (12,3 tours complets, 13,3 anneaux). Les
+  tests portent la lecture retenue et disent pourquoi, en citant les deux mesures.
+- **Fichiers** : `lattice/placement.py`, `tests/test_placement.py`.
+- **Réversible ?** oui — une ligne, si le corpus d'origine est rouvert.
+
 ## Hypothèses prises sans réponse
 
 | Hypothèse | Pourquoi | Comment la contester |
