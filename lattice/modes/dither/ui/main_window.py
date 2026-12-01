@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
 
 import lattice.dither  # noqa: F401  (importing the package registers every algorithm)
 import lattice.effects  # noqa: F401  (importing the package registers every effect)
+import lattice.renderers  # noqa: F401  (importing the package registers every renderer)
 from lattice import color
 from lattice.bridge.photocraft import TESTED_PHOTOCRAFT_VERSION
 from lattice.modes.dither.i18n import tr
@@ -49,12 +50,13 @@ from lattice.presets import is_within, shipped_preset_dir, user_preset_dir
 from lattice.types import RGB8, Image
 from lattice.ui.canvas import PreviewCanvas
 from lattice.ui.geometry import GALLERY_COLUMNS, GALLERY_WIDTH, PANEL_WIDTH
+from lattice.ui.renderer_panel import RendererPanel
 from lattice.ui.scrolling import page_of, scrolled
 from lattice.ui.worker import PreviewResult, RenderResult, RenderWorker
 
 LOGGER = logging.getLogger(__name__)
 
-PANEL_TABS: tuple[str, ...] = ("Algorithm", "Palette", "Effects")
+PANEL_TABS: tuple[str, ...] = ("Algorithm", "Palette", "Effects", "Renderer")
 # Widths come from one shared decision so the canvas does not jump between tabs.
 DOCK_MIN_WIDTH = PANEL_WIDTH
 GALLERY_MIN_WIDTH = GALLERY_WIDTH
@@ -196,7 +198,7 @@ class MainWindow(QMainWindow):
                 self.toolbar.addAction(self.actions[key])
 
     def _build_dock(self) -> None:
-        """Create the right dock holding the algorithm, palette and effects panels."""
+        """Create the right dock holding the algorithm, palette, effects and renderer panels."""
         self.dock = QDockWidget(tr("Panels"), self)
         self.dock.setObjectName("panel_dock")
         areas = Qt.DockWidgetArea.RightDockWidgetArea | Qt.DockWidgetArea.LeftDockWidgetArea
@@ -207,7 +209,16 @@ class MainWindow(QMainWindow):
         self.algorithm_panel = AlgorithmPanel(self.tabs)
         self.palette_panel = PalettePanel(self.tabs)
         self.effects_panel = EffectsPanel(self.tabs)
-        panels = (self.algorithm_panel, self.palette_panel, self.effects_panel)
+        # The shared renderer panel (D5) has its own four-method API — current(),
+        # style_options(), set_renderer(), renderers() — instead of load_from/apply_to, so it
+        # is added to the column but kept out of the spec-panel loop below.
+        self.renderer_panel = RendererPanel(self.tabs)
+        self._spec_panels: tuple[QWidget, ...] = (
+            self.algorithm_panel,
+            self.palette_panel,
+            self.effects_panel,
+        )
+        panels = (*self._spec_panels, self.renderer_panel)
         self.panels: dict[str, QWidget] = dict(zip(PANEL_TABS, panels, strict=True))
         for name, panel in self.panels.items():
             # A scrolling page per panel: the settings stack is taller than a 768-pixel
@@ -379,16 +390,21 @@ class MainWindow(QMainWindow):
     def _load_spec(self, spec: PipelineSpec, *, record: bool = True) -> None:
         """Adopt spec as the current pipeline and show it in every panel."""
         self.spec = spec
-        for panel in self.panels.values():
+        for panel in self._spec_panels:
             panel.load_from(spec)
+        # The renderer pair is shown by the shared panel, which takes it through set_renderer:
+        # the loaded name and its style, with the option fields rebuilt for that name.
+        self.renderer_panel.set_renderer(spec.renderer, dict(spec.renderer_style))
         if record:
             self.commands.record(spec, coalesce=False)
         self._request_preview()
 
     def _rebuild_spec(self) -> None:
         """Write every panel field into the spec owned by the window."""
-        for panel in self.panels.values():
+        for panel in self._spec_panels:
             panel.apply_to(self.spec)
+        self.spec.renderer = self.renderer_panel.current()
+        self.spec.renderer_style = self.renderer_panel.style_options()
 
     def _request_preview(self) -> None:
         """Hand a copy of the current spec to the worker for a debounced preview."""

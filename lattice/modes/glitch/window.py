@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 import lattice.effects  # noqa: F401  (registers every effect)
+import lattice.renderers  # noqa: F401  (registers every renderer)
 from lattice.modes.glitch import APP_NAME
 from lattice.modes.glitch import presets as preset_tools
 from lattice.modes.glitch.actions import (
@@ -55,6 +56,7 @@ from lattice.ui import (
     PresetIndicator,
     PreviewCanvas,
     PreviewResult,
+    RendererPanel,
     oversize_message,
     preview_proxy,
 )
@@ -123,7 +125,7 @@ class MainWindow(BridgeMixin, QMainWindow):
         self.refresh_seed_panel()
 
     def _build_dock(self, preset_dirs: tuple[Path, ...] | None) -> None:
-        """Create the right dock with the effects, seed, mask and preset panels."""
+        """Create the right docks: the panel tabs, then the shared renderer panel."""
         self.dock = QDockWidget("Panels", self)
         self.dock.setObjectName("panel_dock")
         self.dock.setAllowedAreas(
@@ -145,7 +147,9 @@ class MainWindow(BridgeMixin, QMainWindow):
         self.dock.setWidget(self.tabs)
         self.dock.setMinimumWidth(PANEL_WIDTH)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.dock)
+        self._build_renderer_dock()
         self.effects_panel.changed.connect(self.on_panels_changed)
+        self.renderer_panel.changed.connect(self.on_panels_changed)
         self.seed_panel.seed_changed.connect(self.set_seed)
         self.seed_panel.reroll_requested.connect(self.reroll)
         self.seed_panel.lock_changed.connect(self.toggle_lock)
@@ -155,6 +159,27 @@ class MainWindow(BridgeMixin, QMainWindow):
         self.preset_panel.loaded.connect(self.load_preset)
         self.preset_panel.save_requested.connect(self.save_preset_to)
         self.preset_panel.failed.connect(self.report)
+
+    def _build_renderer_dock(self) -> None:
+        """Split the right column: the effect stack's tabs above, the renderer panel below.
+
+        The renderer is a selector and its option fields, not a page of the stack: as a fifth
+        tab it would hide the effects behind one more click, and the stack is what a glitch
+        session is spent on. The column is split vertically instead, both halves scrolled like
+        the tabs are, so the pair still fits a laptop screen (measured in
+        tests/test_ui_renderer_panel.py: 130 pixels for the renderer, the tabs taking the rest).
+        """
+        self.renderer_panel = RendererPanel(self)
+        self.renderer_panel.set_renderer(self.spec.renderer, dict(self.spec.renderer_style))
+        self.renderer_dock = QDockWidget("Renderer", self)
+        self.renderer_dock.setObjectName("renderer_dock")
+        self.renderer_dock.setAllowedAreas(
+            Qt.DockWidgetArea.RightDockWidgetArea | Qt.DockWidgetArea.LeftDockWidgetArea
+        )
+        self.renderer_dock.setWidget(scrolled(self.renderer_panel))
+        self.renderer_dock.setMinimumWidth(PANEL_WIDTH)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.renderer_dock)
+        self.splitDockWidget(self.dock, self.renderer_dock, Qt.Orientation.Vertical)
 
     def _build_status_bar(self) -> None:
         """Create the status bar with the bridge dot, the preset indicator and times."""
@@ -225,9 +250,11 @@ class MainWindow(BridgeMixin, QMainWindow):
                              streams=streams)
 
     def sync_spec(self) -> None:
-        """Mirror the stack and the controller into the spec the renderers read."""
+        """Mirror the stack, the controller and the renderer panel into the spec."""
         self.spec.post_effects = self.effect_stack.instances()
         self.spec.seed = self.controller.seed
+        self.spec.renderer = self.renderer_panel.current()
+        self.spec.renderer_style = self.renderer_panel.style_options()
 
     def refresh_seed_panel(self) -> None:
         """Show the current seed and one lock checkbox per stack position."""
@@ -280,6 +307,10 @@ class MainWindow(BridgeMixin, QMainWindow):
             stack = preset_tools.stack_of(preset)
             planes = preset_tools.masks_of(preset)
             fixed = preset_tools.locked_streams_of(preset)
+            # A preset that names no renderer reads as "pixel" (lattice.preset), so the panel
+            # shows that name rather than whatever it was displaying before. Set last in the
+            # try: an unknown renderer name is reported like any other preset error.
+            self.renderer_panel.set_renderer(spec.renderer, dict(spec.renderer_style))
         except (OSError, ValueError, KeyError) as exc:
             self.report(f"Cannot apply preset: {exc}")
             return
