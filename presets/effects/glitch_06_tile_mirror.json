@@ -1,0 +1,59 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "tile_mirror",
+      "params": {
+        "mirror": true,
+        "phase_x": 0,
+        "phase_y": 0,
+        "tile_h": 120,
+        "tile_w": 180
+      },
+      "stage": "post"
+    }
+  ],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "Seamless 180x120 fold: every other tile is reflected, so the seam never shows.",
+    "name": "glitch_06_tile_mirror",
+    "tags": [
+      "glitch",
+      "tile",
+      "mirror"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 42,
+  "version": 3
+}

@@ -1,0 +1,6 @@
+# The published snapshot is the program, not the workbench: working notes, effect audits,
+# competitor benchmarks and project tracking stay in the private repository.
+docs/grill/ export-ignore
+docs/audit-effets-2026-12-11.md export-ignore
+docs/calibration-effets-2026-12-11.md export-ignore
+docs/benchmark-concurrentiel-2026.md export-ignore

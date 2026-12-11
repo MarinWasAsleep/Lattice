@@ -1,0 +1,72 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "echo",
+      "params": {
+        "colour_fade": 0.4,
+        "count": 5,
+        "decay": 0.78,
+        "offset_x": 5,
+        "offset_y": 2
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "wipe",
+      "params": {
+        "angle": 200.0,
+        "colour": "#00ffff",
+        "feather": 10.0,
+        "origin": "bottom_right",
+        "progress": 0.55
+      },
+      "stage": "post"
+    }
+  ],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "An echo trailed to the right, then faded toward cyan from the bottom-right.",
+    "name": "glitch_09_echo_wipe",
+    "tags": [
+      "glitch",
+      "echo",
+      "wipe"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 45,
+  "version": 3
+}
