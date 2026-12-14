@@ -1,0 +1,68 @@
+{
+  "app": "dither",
+  "effects": [],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "A decorative line: a wave dash, a lens taper and six plain cylinder bands.",
+    "name": "dither_16_line_amber_pico8",
+    "tags": [
+      "dither",
+      "stroke",
+      "line",
+      "dash",
+      "pico8"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "extract_method": "kmeans",
+    "locked": false,
+    "locked_colours": [],
+    "name": "pico8",
+    "order": [],
+    "source": "integrated"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 3,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "stroke",
+    "style": {
+      "bands": 6,
+      "base_colour": "#ffb000",
+      "colour_type": "cylinder",
+      "dot_type": 3,
+      "light_effect": false,
+      "line_type": 2,
+      "width": 6
+    }
+  },
+  "seed": 17,
+  "version": 3
+}

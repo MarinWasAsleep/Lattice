@@ -1,0 +1,109 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "sharpen",
+      "params": {
+        "amount": 1.2,
+        "radius": 2.0
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "threshold": 0.42,
+        "radius": 4.5,
+        "intensity": 0.85
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "crt",
+      "params": {
+        "scanline_intensity": 0.0,
+        "mask": "none",
+        "mask_scale": 2,
+        "bloom": 0.15,
+        "curvature": 0.0,
+        "vignette": 0.35,
+        "roll": 0.0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Tricolour LED scoreboard: woven glowing bulbs in red, green and amber on a dark housing.",
+    "name": "Marquee Bulbs",
+    "tags": [
+      "arcade",
+      "placed",
+      "led",
+      "bulbs",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#080808",
+      "#5A0F0A",
+      "#FF2A1F",
+      "#1E9E3A",
+      "#FFB21A",
+      "#FFE9B0"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 6,
+      "rows": null
+    },
+    "locked": false,
+    "name": "marquee_tricolor",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "stucki",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 7,
+    "pre_blur": 0.0,
+    "saturation": 0.35
+  },
+  "renderer": {
+    "name": "placed",
+    "style": {
+      "placement": "weave",
+      "shape": "circle",
+      "spacing": 2.0,
+      "instance_scale": 0.85,
+      "jitter": 0.0,
+      "bg": "#080808",
+      "seed": 7
+    }
+  },
+  "seed": 13,
+  "version": 3
+}

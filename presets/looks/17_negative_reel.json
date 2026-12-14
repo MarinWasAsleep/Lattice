@@ -1,0 +1,118 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "custom",
+        "stops": 3,
+        "color_1": "#140C1C",
+        "color_2": "#2EC4B6",
+        "color_3": "#FFF1E8",
+        "mode": "gradient",
+        "invert": true,
+        "strength": 1.0
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "rgb_shift",
+      "params": {
+        "r_x": 6,
+        "r_y": 0,
+        "b_x": -6,
+        "b_y": 0
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "ntsc",
+      "params": {
+        "tape_speed": "sp",
+        "chroma_lowpass": 0.25,
+        "luma_smear": 0.15
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "crt",
+      "params": {
+        "scanline_intensity": 0.15,
+        "mask": "slot",
+        "mask_scale": 3,
+        "bloom": 0.3,
+        "curvature": 0.0,
+        "vignette": 0.25,
+        "roll": 0.0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Inverted film passed through telecine: dark silhouettes turn luminous cyan and cream with RGB fringe.",
+    "name": "Negative Reel",
+    "tags": [
+      "tape",
+      "dither",
+      "negative",
+      "telecine",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#1A182B",
+      "#1F5560",
+      "#2EC4B6",
+      "#9FE3D6",
+      "#FFF1E8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "negative_reel",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "dot_diffusion",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.2,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 17,
+  "version": 3
+}

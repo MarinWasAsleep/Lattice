@@ -1,0 +1,84 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "sharpen",
+      "params": {
+        "amount": 0.8,
+        "radius": 1.2
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "halftone_cmyk",
+      "params": {
+        "lpi": 42,
+        "dot_shape": "round",
+        "black_pullout": 0.55,
+        "oversample": 2,
+        "ink_colors": true,
+        "angle_c": 15.0,
+        "angle_m": 75.0,
+        "angle_y": 0.0,
+        "angle_k": 45.0
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.06,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Four-ink offset newspaper press: coarse rotated CMYK rosette dots with paper grain and crisp ink pullout.",
+    "name": "Newsprint CMYK",
+    "tags": [
+      "print",
+      "halftone_cmyk",
+      "offset",
+      "newspaper",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.18,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.1
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 19,
+  "version": 3
+}

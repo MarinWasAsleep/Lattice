@@ -1,0 +1,90 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "chromatic_aberration",
+      "params": {
+        "amount": 2.0
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.05,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Light-paper technical blueprint: Atkinson-dithered sextant blocks in cobalt ink with signal-red CAD highlights.",
+    "name": "Cobalt Wire",
+    "tags": [
+      "terminal",
+      "glyph",
+      "sextant",
+      "blueprint",
+      "editorial",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0D2B52",
+      "#1D6FD8",
+      "#7BA7D7",
+      "#D7242B",
+      "#F2F5F8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "cobalt_cad",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "atkinson",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "sextant",
+    "style": {
+      "bg": "#F2F5F8",
+      "fg": "#0D2B52",
+      "mode": "fg_colour",
+      "invert": false,
+      "threshold": 0.52
+    }
+  },
+  "seed": 23,
+  "version": 3
+}

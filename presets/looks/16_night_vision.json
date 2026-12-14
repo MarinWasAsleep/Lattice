@@ -1,0 +1,110 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "custom",
+        "stops": 4,
+        "color_1": "#000000",
+        "color_2": "#0F380F",
+        "color_3": "#00E436",
+        "color_4": "#DEEED6",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.95
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "ntsc",
+      "params": {
+        "tape_speed": "ep",
+        "luma_noise": 0.18,
+        "chroma_lowpass": 0.3,
+        "head_switching": 0.25
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "spacing": 3,
+        "thickness": 1,
+        "darkness": 0.3
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Camcorder night-shot dubbed to tape: emerald half-blocks dithered over NTSC noise and phosphor scanlines.",
+    "name": "Night Vision",
+    "tags": [
+      "tape",
+      "glyph",
+      "half_block",
+      "night-vision",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#040A06",
+      "#0D2B17",
+      "#1F6B35",
+      "#47D16C",
+      "#C8FFD4"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "night_vision",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_4",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.28,
+    "fit_palette": false,
+    "gamma": 1.1,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "half_block",
+    "style": {
+      "bg": "#040A06",
+      "fg": "#47D16C",
+      "mode": "fg_colour",
+      "invert": false,
+      "threshold": 0.48
+    }
+  },
+  "seed": 16,
+  "version": 3
+}

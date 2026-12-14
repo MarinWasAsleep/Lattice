@@ -1,0 +1,84 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_sort",
+      "params": {
+        "angle": 28.0,
+        "black": 0.05,
+        "brightness": 0.3,
+        "direction": "angle",
+        "key": "luma",
+        "white": 0.92
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "intensity": 1.35,
+        "radius": 6.0,
+        "threshold": 0.4
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "rgb_shift",
+      "params": {
+        "b_x": -4,
+        "b_y": 0,
+        "r_x": 4,
+        "r_y": 0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-14",
+    "description": "Luminous trails dragged along a 28-degree pixel sort: a soft glow and a light channel split carry transparency without dirty halos.",
+    "name": "Aura Sort",
+    "tags": [
+      "transparent",
+      "pixel-sort",
+      "glow",
+      "aura",
+      "broken"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": 0.02,
+    "color_metric": "srgb",
+    "contrast": 0.15,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.05
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 28,
+  "version": 3
+}

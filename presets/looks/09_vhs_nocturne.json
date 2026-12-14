@@ -1,0 +1,92 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "ntsc",
+      "params": {
+        "band_height": 0.03,
+        "bandwidth": 0.92,
+        "chroma_lowpass": 0.28,
+        "chroma_phase_noise": 0.06,
+        "head_switching": 0.22,
+        "luma_noise": 0.04,
+        "luma_smear": 0.18,
+        "ringing": "butterworth",
+        "sharpening": 0.15,
+        "snow": 0.03,
+        "tape_speed": "sp",
+        "tracking_noise": 0.08
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "crt",
+      "params": {
+        "bloom": 0.3,
+        "curvature": 0.12,
+        "mask": "aperture_grille",
+        "mask_scale": 3,
+        "output_width": 0,
+        "roll": 0.0,
+        "scanline_intensity": 0.35,
+        "vignette": 0.35
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "chromatic_aberration",
+      "params": {
+        "amount": 3.0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "A quiet midnight tape: soft chroma bleed, gentle head switching, curved phosphor scanlines and a cool RGB shift.",
+    "name": "VHS Nocturne",
+    "tags": [
+      "glitch",
+      "vhs",
+      "crt",
+      "ntsc",
+      "nocturne"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": -0.02,
+    "color_metric": "srgb",
+    "contrast": 0.1,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.15
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 9,
+  "version": 3
+}

@@ -1,0 +1,91 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "cell_displace",
+      "params": {
+        "cells": 24,
+        "amount_x": 18.0,
+        "amount_y": 6.0,
+        "channel": "luma",
+        "blend": 0.75
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "bytemosh",
+      "params": {
+        "amount": 0.22,
+        "operation": "drift",
+        "stride": 32,
+        "offset": 12,
+        "seed": 24
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Brutalist digital erosion: Bayer dither in charcoal, concrete and oxide rust torn apart by displaced blocks and byte drift.",
+    "name": "Concrete Drift",
+    "tags": [
+      "broken",
+      "dither",
+      "bytemosh",
+      "cell_displace",
+      "brutalist",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141117",
+      "#4B453E",
+      "#8B8B8B",
+      "#C53A1F",
+      "#F2EFEA"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "brutalist_oxide",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_4",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.3,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 3,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 24,
+  "version": 3
+}

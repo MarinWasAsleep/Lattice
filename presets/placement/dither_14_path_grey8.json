@@ -1,0 +1,64 @@
+{
+  "app": "dither",
+  "effects": [],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "Marks posed along the ink path of the source, turned onto its normal.",
+    "name": "dither_14_path_grey8",
+    "tags": [
+      "dither",
+      "placed",
+      "path",
+      "grey8"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "extract_method": "kmeans",
+    "locked": false,
+    "locked_colours": [],
+    "name": "grey_8",
+    "order": [],
+    "source": "integrated"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "placed",
+    "style": {
+      "glyph": "●",
+      "instance_scale": 0.6,
+      "placement": "path",
+      "shape": "glyph"
+    }
+  },
+  "seed": 15,
+  "version": 3
+}

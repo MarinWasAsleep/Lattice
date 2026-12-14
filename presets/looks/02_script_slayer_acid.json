@@ -1,0 +1,112 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "color_1": "#140C1C",
+        "color_2": "#008751",
+        "color_3": "#00E436",
+        "color_4": "#DEEED6",
+        "invert": false,
+        "mode": "gradient",
+        "source": "custom",
+        "stops": 4,
+        "strength": 1.0
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "intensity": 0.9,
+        "radius": 6.0,
+        "threshold": 0.35
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "darkness": 0.3,
+        "spacing": 6,
+        "thickness": 2
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "Emerald to acid-green density blocks, neon bloom and fine scanlines: a terminal ghost printed on near-black paper.",
+    "name": "Script Slayer Acid",
+    "tags": [
+      "glyph",
+      "script-slayer",
+      "acid",
+      "glow",
+      "scanlines"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B0C",
+      "#008751",
+      "#00B04A",
+      "#7CFF3A",
+      "#E0FFE8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "acid_terminal",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "atkinson",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.15,
+    "fit_palette": true,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "serpentine": true,
+      "strength": 1.0
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#0B0B0C",
+      "brightness_matched": true,
+      "fg": "#00E436",
+      "mode": "fg_colour",
+      "ramp": "MW80#=+:-. "
+    }
+  },
+  "seed": 7,
+  "version": 3
+}

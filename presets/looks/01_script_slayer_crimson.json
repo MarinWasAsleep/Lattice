@@ -1,0 +1,113 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "color_1": "#140C1C",
+        "color_2": "#8B0000",
+        "color_3": "#E63946",
+        "color_4": "#FFA300",
+        "invert": false,
+        "mode": "gradient",
+        "source": "custom",
+        "stops": 4,
+        "strength": 1.0
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "intensity": 1.4,
+        "radius": 9.0,
+        "threshold": 0.2
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "chromatic_aberration",
+      "params": {
+        "amount": 2.0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "Charcoal paper, a crimson-vermilion-glyph wall and a warm bloom: every photo is rewritten in fire glyphs, its contours snapped to edge strokes.",
+    "name": "Script Slayer Crimson",
+    "tags": [
+      "glyph",
+      "script-slayer",
+      "crimson",
+      "glow",
+      "edges"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B0C",
+      "#8B0000",
+      "#C50708",
+      "#E63946",
+      "#FFA300",
+      "#FFF1E8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 6,
+      "rows": null
+    },
+    "locked": false,
+    "name": "crimson_fire",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "atkinson",
+    "auto_levels": true,
+    "brightness": 0.12,
+    "color_metric": "srgb",
+    "contrast": 0.3,
+    "fit_palette": true,
+    "gamma": 1.15,
+    "max_side": null,
+    "params": {
+      "serpentine": true,
+      "strength": 1.0
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#0B0B0C",
+      "brightness_matched": true,
+      "edge_threshold": 0.28,
+      "edges": true,
+      "fg": "#E63946",
+      "mode": "fg_colour",
+      "ramp": "@%#*+=-:. "
+    }
+  },
+  "seed": 0,
+  "version": 3
+}

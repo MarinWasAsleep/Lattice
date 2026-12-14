@@ -1,0 +1,85 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "color_1": "#1B1F3B",
+        "color_2": "#29ADFF",
+        "color_3": "#FFA300",
+        "color_4": "#E63946",
+        "invert": false,
+        "mode": "gradient",
+        "source": "custom",
+        "stops": 4,
+        "strength": 1.0
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "intensity": 0.9,
+        "radius": 6.0,
+        "threshold": 0.35
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.05,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "A thermal gradient map from cobalt through cyan and amber to vermilion, softened by halation and sensor grain: the landscape as a heat ghost.",
+    "name": "Thermique Ghost",
+    "tags": [
+      "glitch",
+      "thermal",
+      "lut",
+      "glow",
+      "grain"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.12,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.1
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 71,
+  "version": 3
+}

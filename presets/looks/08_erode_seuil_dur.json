@@ -1,0 +1,81 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "sharpen",
+      "params": {
+        "amount": 0.8,
+        "radius": 0.8
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.04,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "A hard luminance threshold that erases the bright half of the frame to pure paper, leaving ink-black shapes, a crisp edge and a whisper of grain.",
+    "name": "Erode Seuil Dur",
+    "tags": [
+      "dither",
+      "threshold",
+      "erasure",
+      "high-contrast",
+      "ink"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141117",
+      "#F6F5F0"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 2,
+      "rows": null
+    },
+    "locked": false,
+    "name": "ink_paper",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "threshold",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.35,
+    "fit_palette": true,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 8,
+  "version": 3
+}
