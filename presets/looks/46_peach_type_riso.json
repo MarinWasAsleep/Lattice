@@ -1,0 +1,134 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "peach_ink",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.92
+      },
+      "stage": "pre",
+      "opacity": 0.95,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "riso_print",
+      "params": {
+        "max_inks": 3,
+        "ink_shift_x": 3.0,
+        "ink_shift_y": -1.5,
+        "uneven_ink": 0.3,
+        "dot_gain": 0.28,
+        "paper_grain": 0.34,
+        "ink_opacity": 0.9,
+        "mix_mode": "spectral",
+        "paper": "cream"
+      },
+      "stage": "post",
+      "opacity": 0.78,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "threshold": 0.55,
+        "radius": 4.0,
+        "intensity": 0.5
+      },
+      "stage": "post",
+      "opacity": 0.25,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Typographic halftone using size_by_luma ASCII overprinted through spectral Kubelka-Munk cream riso ink.",
+    "name": "Peach Type Riso",
+    "tags": [
+      "print",
+      "glyph",
+      "size_by_luma",
+      "riso_print",
+      "peach_ink",
+      "simplex_noise",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#1E1211",
+      "#6E3531",
+      "#C46858",
+      "#F0A88A",
+      "#FFF0E4"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "peach_riso_inks",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "simplex_noise",
+    "auto_levels": true,
+    "black_point": 0.08,
+    "white_point": 0.88,
+    "brightness": -0.05,
+    "color_metric": "lab2000",
+    "lab2000_weights": [
+      1.6,
+      1.0,
+      1.0
+    ],
+    "contrast": 0.36,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "scale": 16.0,
+      "spread": 0.8,
+      "seed": 111,
+      "strength": 0.85
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#FFF0E4",
+      "fg": "#1E1211",
+      "mode": "fg_colour",
+      "ramp": "M@W%#80*+=-:. ",
+      "brightness_matched": true,
+      "size_by_luma": true,
+      "edges": false,
+      "character_offset": 0
+    }
+  },
+  "seed": 111,
+  "version": 3
+}

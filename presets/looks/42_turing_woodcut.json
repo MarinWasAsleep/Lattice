@@ -1,0 +1,85 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.12,
+        "size": 1.1,
+        "halation": 0.0,
+        "monochrome": true,
+        "seed": 214
+      },
+      "stage": "post",
+      "opacity": 0.65,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Organic Turing reaction-diffusion woodcut in charcoal and terracotta on warm paper.",
+    "name": "Turing Woodcut",
+    "tags": [
+      "print",
+      "turing_pattern",
+      "organic",
+      "woodcut",
+      "terracotta"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141210",
+      "#C55E39",
+      "#F1EAE0"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 3,
+      "rows": null
+    },
+    "locked": false,
+    "name": "woodcut_terracotta",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "turing_pattern",
+    "auto_levels": true,
+    "black_point": 0.05,
+    "white_point": 0.93,
+    "brightness": 0.0,
+    "color_metric": "oklab",
+    "contrast": 0.26,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "scale": 7.0,
+      "iterations": 12,
+      "contrast": 0.7,
+      "seed": 214,
+      "strength": 0.92
+    },
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 214,
+  "version": 3
+}

@@ -1,0 +1,127 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "solar_flare",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.92
+      },
+      "stage": "pre",
+      "opacity": 0.95,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "fluted_glass",
+      "params": {
+        "flutes": 48,
+        "distortion": 0.18,
+        "angle": 90.0,
+        "frost": 0.45
+      },
+      "stage": "pre",
+      "opacity": 0.55,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "anaglyph_3d",
+      "params": {
+        "offset": 5.0,
+        "angle": 12.0,
+        "mode": "red_cyan"
+      },
+      "stage": "post",
+      "opacity": 0.35,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.32,
+        "size": 1.5,
+        "halation": 0.48,
+        "monochrome": false,
+        "seed": 107
+      },
+      "stage": "post",
+      "opacity": 0.85,
+      "blend_mode": "normal"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Spectral halation mist over R2 low-discrepancy grain with frosted glass bloom and red-cyan edge split.",
+    "name": "Prism Halation",
+    "tags": [
+      "broken",
+      "r2_sequence",
+      "solar_flare",
+      "fluted_glass",
+      "film_grain",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0D0A10",
+      "#4A2040",
+      "#C93B32",
+      "#F09B42",
+      "#FFF4CE"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "solar_halation",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "r2_sequence",
+    "auto_levels": true,
+    "black_point": 0.06,
+    "white_point": 0.9,
+    "brightness": 0.0,
+    "color_metric": "oklab",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 1.25,
+      "strength": 0.95
+    },
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 107,
+  "version": 3
+}

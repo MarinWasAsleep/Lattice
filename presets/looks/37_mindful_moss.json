@@ -1,0 +1,90 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "emerald_dusk",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.92
+      },
+      "stage": "post",
+      "opacity": 1.0,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "gaussian_blur",
+      "params": {
+        "radius": 6.0
+      },
+      "stage": "post",
+      "opacity": 0.42,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.26,
+        "size": 1.4,
+        "halation": 0.35,
+        "monochrome": false,
+        "seed": 209
+      },
+      "stage": "post",
+      "opacity": 0.9,
+      "blend_mode": "normal"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Inner-lit forest-to-lime halation silhouette over soft dusty slate inspired by ghost photography.",
+    "name": "Mindful Moss",
+    "tags": [
+      "broken",
+      "emerald_dusk",
+      "film_grain",
+      "halation",
+      "ghost"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": true,
+    "black_point": 0.04,
+    "white_point": 0.94,
+    "brightness": 0.04,
+    "color_metric": "oklab",
+    "contrast": 0.16,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 209,
+  "version": 3
+}

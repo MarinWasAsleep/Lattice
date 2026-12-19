@@ -1,0 +1,134 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "photocopy",
+      "params": {
+        "threshold": 0.45,
+        "contrast": 0.45,
+        "toner_bleed": 0.12,
+        "dust": 0.08,
+        "seed": 104
+      },
+      "stage": "pre",
+      "opacity": 0.32,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_outline",
+      "params": {
+        "thickness": 1,
+        "color_hex": "auto_dark",
+        "mode": "edges",
+        "threshold": 0.42
+      },
+      "stage": "post",
+      "opacity": 0.45,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.1,
+        "size": 1.0,
+        "halation": 0.0,
+        "monochrome": true,
+        "seed": 104
+      },
+      "stage": "post",
+      "opacity": 0.6,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Architectural Box Drawing telemetry over cool concrete greys with a single signal-red accent.",
+    "name": "Silo Wireframe",
+    "tags": [
+      "terminal",
+      "glyph",
+      "box_drawing",
+      "architecture",
+      "editorial",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#181A1D",
+      "#585E66",
+      "#9DA3A8",
+      "#C8231D",
+      "#F2F0EC"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "silo_signal",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_4",
+    "auto_levels": true,
+    "black_point": 0.05,
+    "white_point": 0.93,
+    "bw_mixer": [
+      0.35,
+      0.5,
+      0.15
+    ],
+    "brightness": 0.0,
+    "color_metric": "lab2000",
+    "lab2000_weights": [
+      1.8,
+      0.9,
+      1.0
+    ],
+    "contrast": 0.32,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 0.9,
+      "matrix_scale": 1,
+      "strength": 0.8
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#ECE8E1",
+      "fg": "#181A1D",
+      "mode": "fg_colour",
+      "ramp": "╋╬╂┿┼─│ ",
+      "brightness_matched": true,
+      "edges": true,
+      "edge_threshold": 0.24,
+      "character_offset": 1
+    }
+  },
+  "seed": 104,
+  "version": 3
+}

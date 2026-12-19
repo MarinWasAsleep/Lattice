@@ -1,0 +1,122 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "copper_oxide",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.95
+      },
+      "stage": "pre",
+      "opacity": 1.0,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "threshold": 0.35,
+        "radius": 6.0,
+        "intensity": 0.85
+      },
+      "stage": "post",
+      "opacity": 0.6,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.16,
+        "size": 1.2,
+        "halation": 0.2,
+        "monochrome": false,
+        "seed": 220
+      },
+      "stage": "post",
+      "opacity": 0.7,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Oxidised verdigris and glowing copper topographic contour lines etched on dark obsidian.",
+    "name": "Copper Topography",
+    "tags": [
+      "tape",
+      "plotter",
+      "contour_lines",
+      "copper_oxide",
+      "glow",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B1012",
+      "#1D5E5A",
+      "#4BA896",
+      "#C86D3B",
+      "#F5D0A9"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "copper_patina",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "simplex_noise",
+    "auto_levels": true,
+    "black_point": 0.05,
+    "white_point": 0.92,
+    "brightness": 0.05,
+    "color_metric": "oklab",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "scale": 10.0,
+      "spread": 0.85,
+      "seed": 220,
+      "strength": 0.85
+    },
+    "pixel_size": 3,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "contour_lines",
+      "levels": 16,
+      "smooth": 2,
+      "line_width": 1.8,
+      "background": "#0B1012",
+      "seed": 220
+    }
+  },
+  "seed": 220,
+  "version": 3
+}

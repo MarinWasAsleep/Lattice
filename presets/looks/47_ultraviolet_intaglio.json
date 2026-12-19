@@ -1,0 +1,138 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "ultraviolet",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.92
+      },
+      "stage": "pre",
+      "opacity": 0.95,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "echo",
+      "params": {
+        "count": 4,
+        "decay": 0.55,
+        "offset_x": 6,
+        "offset_y": 0,
+        "colour_fade": 0.4
+      },
+      "stage": "pre",
+      "opacity": 0.5,
+      "blend_mode": "lighten"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "anaglyph_3d",
+      "params": {
+        "offset": 4.5,
+        "angle": 18.0,
+        "mode": "magenta_green"
+      },
+      "stage": "post",
+      "opacity": 0.72,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.16,
+        "size": 1.1,
+        "halation": 0.28,
+        "monochrome": true,
+        "seed": 112
+      },
+      "stage": "post",
+      "opacity": 0.5,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Laser-cabinet diagonal wavy intaglio in ultraviolet violet with lighten echo trails and magenta-green anaglyph split.",
+    "name": "Ultraviolet Intaglio",
+    "tags": [
+      "arcade",
+      "plotter",
+      "wavy_intaglio",
+      "anaglyph_3d",
+      "ultraviolet",
+      "echo",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0214",
+      "#3E148A",
+      "#9B5DE5",
+      "#E0B8FF"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 4,
+      "rows": null
+    },
+    "locked": false,
+    "name": "uv_laser_ink",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "interleaved_gradient_noise",
+    "auto_levels": true,
+    "black_point": 0.06,
+    "white_point": 0.9,
+    "brightness": 0.08,
+    "color_metric": "oklab",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.1,
+    "max_side": null,
+    "params": {
+      "spread": 0.9,
+      "strength": 0.9
+    },
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "wavy_intaglio",
+      "spacing": 4.0,
+      "angle": 28.0,
+      "frequency": 0.22,
+      "amplitude": 3.0,
+      "threshold": 0.05,
+      "line_width": 1.5,
+      "background": "#0B0214",
+      "seed": 112
+    }
+  },
+  "seed": 112,
+  "version": 3
+}

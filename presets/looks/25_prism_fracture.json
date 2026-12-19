@@ -1,0 +1,95 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_sort",
+      "params": {
+        "black": 0.12,
+        "brightness": 0.35,
+        "white": 0.92,
+        "direction": "angle",
+        "angle": 125.0,
+        "key": "luma"
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "chromatic_aberration",
+      "params": {
+        "amount": 2.5
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Shattered brick mosaic torn along a steep pixel-sort fault line with fire-orange and electric-cyan shards.",
+    "name": "Prism Fracture",
+    "tags": [
+      "broken",
+      "placed",
+      "pixel_sort",
+      "mosaic",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B0C",
+      "#242A38",
+      "#29ADFF",
+      "#FF6B35",
+      "#FFF1E8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "prism_fault",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.28,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 6,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "placed",
+    "style": {
+      "placement": "brick",
+      "shape": "square",
+      "spacing": 1.0,
+      "instance_scale": 0.92,
+      "jitter": 0.16,
+      "bg": "#0B0B0C",
+      "seed": 25
+    }
+  },
+  "seed": 25,
+  "version": 3
+}

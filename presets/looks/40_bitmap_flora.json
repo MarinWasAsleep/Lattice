@@ -1,0 +1,85 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_outline",
+      "params": {
+        "thickness": 1,
+        "color_hex": "black",
+        "mode": "edges",
+        "threshold": 0.28
+      },
+      "stage": "pre",
+      "opacity": 0.85,
+      "blend_mode": "multiply"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Razor-sharp 1-bit black-on-white IGN dot matrix with crisp 1px edge outlines and zero blur.",
+    "name": "Bitmap Flora",
+    "tags": [
+      "arcade",
+      "1bit",
+      "ign",
+      "pixel_outline",
+      "crisp"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#000000",
+      "#FFFFFF"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 2,
+      "rows": null
+    },
+    "locked": false,
+    "name": "pure_1bit",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "interleaved_gradient_noise",
+    "auto_levels": true,
+    "black_point": 0.1,
+    "white_point": 0.88,
+    "bw_mixer": [
+      0.4,
+      0.5,
+      0.1
+    ],
+    "brightness": 0.05,
+    "color_metric": "linear",
+    "contrast": 0.35,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 1.0,
+      "strength": 1.0
+    },
+    "pixel_size": 3,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 212,
+  "version": 3
+}

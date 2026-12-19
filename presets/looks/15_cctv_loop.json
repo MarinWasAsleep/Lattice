@@ -1,0 +1,110 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "sharpen",
+      "params": {
+        "amount": 1.4,
+        "radius": 1.8
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.1,
+        "monochrome": true
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "ntsc",
+      "params": {
+        "tape_speed": "lp",
+        "luma_noise": 0.2,
+        "composite_noise": 0.15,
+        "tracking_noise": 0.2
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "crt",
+      "params": {
+        "scanline_intensity": 0.25,
+        "mask": "none",
+        "mask_scale": 2,
+        "bloom": 0.1,
+        "curvature": 0.22,
+        "vignette": 0.65,
+        "roll": 0.12
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Overwritten security camera feed: cold greenish-grey horizontal lines, heavy vignette and NTSC roll.",
+    "name": "CCTV Loop",
+    "tags": [
+      "tape",
+      "dither",
+      "cctv",
+      "surveillance",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0F0E",
+      "#3A4642",
+      "#8FA39A",
+      "#E3EFE8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 4,
+      "rows": null
+    },
+    "locked": false,
+    "name": "control_room",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "lines_horizontal",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.35,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 3,
+    "pre_blur": 0.0,
+    "saturation": -1.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 15,
+  "version": 3
+}

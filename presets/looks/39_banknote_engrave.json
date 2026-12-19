@@ -1,0 +1,96 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "photocopy",
+      "params": {
+        "threshold": 0.5,
+        "contrast": 0.35,
+        "toner_bleed": 0.1,
+        "dust": 0.06,
+        "seed": 211
+      },
+      "stage": "post",
+      "opacity": 0.22,
+      "blend_mode": "multiply"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Banknote-style diagonal wavy intaglio engraving in deep slate ink on warm archival paper.",
+    "name": "Banknote Engrave",
+    "tags": [
+      "print",
+      "plotter",
+      "wavy_intaglio",
+      "engraving",
+      "archival"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141A1F",
+      "#38525C",
+      "#F2ECE0"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 3,
+      "rows": null
+    },
+    "locked": false,
+    "name": "banknote_slate",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": true,
+    "black_point": 0.06,
+    "white_point": 0.92,
+    "bw_mixer": [
+      0.7,
+      0.25,
+      0.05
+    ],
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.28,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "strength": 0.85
+    },
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "wavy_intaglio",
+      "spacing": 4.0,
+      "angle": 25.0,
+      "frequency": 0.24,
+      "amplitude": 2.4,
+      "threshold": 0.08,
+      "line_width": 1.2,
+      "background": "#F2ECE0",
+      "seed": 211
+    }
+  },
+  "seed": 211,
+  "version": 3
+}

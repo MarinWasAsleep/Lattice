@@ -1,0 +1,113 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "custom",
+        "stops": 4,
+        "color_1": "#000000",
+        "color_2": "#9B5DE5",
+        "color_3": "#FF77A8",
+        "color_4": "#00FFFF",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.9
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "threshold": 0.3,
+        "radius": 5.0,
+        "intensity": 1.35
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "spacing": 3,
+        "thickness": 1,
+        "darkness": 0.22
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Arcade vector monitor: luminous flow-field traces in violet, rose and cyan burning on pitch black with CRT glow.",
+    "name": "Vector Storm",
+    "tags": [
+      "arcade",
+      "plotter",
+      "vector",
+      "neon",
+      "glow",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#06040D",
+      "#6C2BD9",
+      "#C74BFF",
+      "#FF5FA2",
+      "#7CE8FF"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "vector_storm",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "floyd_steinberg",
+    "auto_levels": true,
+    "brightness": 0.08,
+    "color_metric": "srgb",
+    "contrast": 0.3,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 5,
+    "pre_blur": 0.0,
+    "saturation": 0.2
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "flow_field",
+      "density": 1.0,
+      "iterations": 8,
+      "line_width": 1.7,
+      "spacing": 4.5,
+      "angle": 45.0,
+      "background": "#06040D",
+      "seed": 12
+    }
+  },
+  "seed": 12,
+  "version": 3
+}

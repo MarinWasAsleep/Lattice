@@ -1,0 +1,136 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "slit_scan",
+      "params": {
+        "orientation": "horizontal",
+        "position": 0.45,
+        "width": 0.14,
+        "curve": "wave"
+      },
+      "stage": "pre",
+      "opacity": 0.52,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "arctic_ice",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.75
+      },
+      "stage": "pre",
+      "opacity": 0.85,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "anaglyph_3d",
+      "params": {
+        "offset": 3.5,
+        "angle": 0.0,
+        "mode": "dubois"
+      },
+      "stage": "post",
+      "opacity": 0.42,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.22,
+        "size": 1.3,
+        "halation": 0.18,
+        "monochrome": true,
+        "seed": 106
+      },
+      "stage": "post",
+      "opacity": 0.65,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Horizontal wavy intaglio striations over velvet black with cyan motion fringe and wave slit-scan.",
+    "name": "Silver Streak",
+    "tags": [
+      "tape",
+      "plotter",
+      "wavy_intaglio",
+      "slit_scan",
+      "anaglyph_3d",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#090B0E",
+      "#204A63",
+      "#88C7E0",
+      "#F0F6FA"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 4,
+      "rows": null
+    },
+    "locked": false,
+    "name": "ice_silver_reel",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "interleaved_gradient_noise",
+    "auto_levels": true,
+    "black_point": 0.08,
+    "white_point": 0.88,
+    "brightness": 0.08,
+    "color_metric": "oklab",
+    "contrast": 0.28,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 0.85,
+      "strength": 0.9
+    },
+    "pixel_size": 4,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "wavy_intaglio",
+      "spacing": 3.5,
+      "angle": 0.0,
+      "frequency": 0.18,
+      "amplitude": 2.2,
+      "threshold": 0.05,
+      "line_width": 1.6,
+      "background": "#090B0E",
+      "seed": 106
+    }
+  },
+  "seed": 106,
+  "version": 3
+}

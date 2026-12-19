@@ -1,0 +1,137 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "coral_navy",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.88
+      },
+      "stage": "pre",
+      "opacity": 0.92,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "slit_scan",
+      "params": {
+        "orientation": "vertical",
+        "position": 0.25,
+        "width": 0.28,
+        "curve": "mirror"
+      },
+      "stage": "pre",
+      "opacity": 0.58,
+      "blend_mode": "darken"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "riso_print",
+      "params": {
+        "max_inks": 3,
+        "ink_shift_x": 2.5,
+        "ink_shift_y": 0.0,
+        "uneven_ink": 0.2,
+        "dot_gain": 0.15,
+        "paper_grain": 0.28,
+        "ink_opacity": 0.86,
+        "mix_mode": "spectral",
+        "paper": "newsprint"
+      },
+      "stage": "post",
+      "opacity": 0.52,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_outline",
+      "params": {
+        "thickness": 1,
+        "color_hex": "white",
+        "mode": "edges",
+        "threshold": 0.4
+      },
+      "stage": "post",
+      "opacity": 0.3,
+      "blend_mode": "screen"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Gravity-dripped vertical slit-scan blended in darken mode with coral-navy aerosol grain and spectral riso registration.",
+    "name": "Aerosol Melt",
+    "tags": [
+      "broken",
+      "slit_scan",
+      "coral_navy",
+      "ign",
+      "riso_print",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0D131D",
+      "#234E73",
+      "#56A5B8",
+      "#CC6052",
+      "#EFECE6"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "coral_navy_melt",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "interleaved_gradient_noise",
+    "auto_levels": true,
+    "black_point": 0.05,
+    "white_point": 0.95,
+    "brightness": 0.0,
+    "color_metric": "lab2000",
+    "lab2000_weights": [
+      1.4,
+      1.1,
+      1.0
+    ],
+    "contrast": 0.26,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 1.1,
+      "strength": 0.95
+    },
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 108,
+  "version": 3
+}

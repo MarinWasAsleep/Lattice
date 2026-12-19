@@ -1,0 +1,116 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "feedback",
+      "params": {
+        "decay": 0.78,
+        "transform": "scale",
+        "amount": 2.5,
+        "iterations": 5,
+        "blend": "max",
+        "direction": 0.0,
+        "mix": 0.6
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "custom",
+        "stops": 4,
+        "color_1": "#140C1C",
+        "color_2": "#008751",
+        "color_3": "#FF77A8",
+        "color_4": "#FFEC27",
+        "mode": "discrete",
+        "invert": false,
+        "strength": 0.95
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "ntsc",
+      "params": {
+        "tape_speed": "lp",
+        "chroma_lowpass": 0.35,
+        "chroma_phase_noise": 0.2
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "threshold": 0.6,
+        "radius": 4.5,
+        "intensity": 0.65
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "crt",
+      "params": {
+        "scanline_intensity": 0.2,
+        "mask": "shadow_mask",
+        "mask_scale": 3,
+        "bloom": 0.2,
+        "curvature": 0.1,
+        "vignette": 0.25,
+        "roll": 0.0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Camera pointed at its own monitor: nested feedback echoes quantized into emerald, pink and yellow synth bands.",
+    "name": "Signal Tunnel",
+    "tags": [
+      "tape",
+      "glitch",
+      "feedback",
+      "video-synth",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 18,
+  "version": 3
+}

@@ -1,0 +1,103 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "riso_pink_blue",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.72
+      },
+      "stage": "pre",
+      "opacity": 0.85,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "riso_print",
+      "params": {
+        "max_inks": 3,
+        "ink_shift_x": 3.0,
+        "ink_shift_y": 2.0,
+        "uneven_ink": 0.18,
+        "dot_gain": 0.25,
+        "paper_grain": 0.38,
+        "ink_opacity": 0.82,
+        "mix_mode": "spectral",
+        "paper": "cream"
+      },
+      "stage": "post",
+      "opacity": 1.0,
+      "blend_mode": "normal"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Full Kubelka-Munk spectral Risograph overprint on warm cream stock with misregistered pink, cobalt and black inks.",
+    "name": "Riso Viaduct",
+    "tags": [
+      "print",
+      "riso_print",
+      "spectral",
+      "kubelka_munk",
+      "poster"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141418",
+      "#0078BF",
+      "#FF48B0",
+      "#FFE800",
+      "#F7F3E8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "riso_spectral_triad",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "r2_sequence",
+    "auto_levels": true,
+    "black_point": 0.04,
+    "white_point": 0.84,
+    "brightness": 0.14,
+    "color_metric": "oklab",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 0.95,
+      "strength": 0.85
+    },
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.15
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 210,
+  "version": 3
+}

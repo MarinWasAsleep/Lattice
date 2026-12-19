@@ -1,0 +1,130 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "cyanotype",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.85
+      },
+      "stage": "pre",
+      "opacity": 0.9,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "riso_print",
+      "params": {
+        "max_inks": 2,
+        "ink_shift_x": 2.0,
+        "ink_shift_y": -1.5,
+        "uneven_ink": 0.25,
+        "dot_gain": 0.2,
+        "paper_grain": 0.32,
+        "ink_opacity": 0.88,
+        "mix_mode": "spectral",
+        "paper": "cream"
+      },
+      "stage": "post",
+      "opacity": 0.48,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.14,
+        "size": 1.2,
+        "halation": 0.0,
+        "monochrome": true,
+        "seed": 101
+      },
+      "stage": "post",
+      "opacity": 0.6,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Cartographic contour engraving in atlas cobalt and signal red over spectral cream riso print.",
+    "name": "Atlas Barron",
+    "tags": [
+      "print",
+      "plotter",
+      "contour_lines",
+      "riso_print",
+      "cyanotype",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0D2F6E",
+      "#1E66B8",
+      "#D7242B",
+      "#F4F0E8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 4,
+      "rows": null
+    },
+    "locked": false,
+    "name": "atlas_barron_inks",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "r2_sequence",
+    "auto_levels": true,
+    "black_point": 0.05,
+    "white_point": 0.94,
+    "brightness": 0.0,
+    "color_metric": "lab2000",
+    "lab2000_weights": [
+      1.5,
+      1.0,
+      1.0
+    ],
+    "contrast": 0.18,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 1.0,
+      "strength": 0.85
+    },
+    "pixel_size": 3,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "contour_lines",
+      "levels": 14,
+      "smooth": 1,
+      "line_width": 1.6,
+      "background": "#F4F0E8",
+      "seed": 101
+    }
+  },
+  "seed": 101,
+  "version": 3
+}

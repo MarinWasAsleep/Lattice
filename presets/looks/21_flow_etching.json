@@ -1,0 +1,91 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "sharpen",
+      "params": {
+        "amount": 0.7,
+        "radius": 1.0
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.05,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Organic ink flow-field engraving in Prussian blue on aged cream paper, tracing shadows along luminous currents.",
+    "name": "Flow Etching",
+    "tags": [
+      "print",
+      "plotter",
+      "flow_field",
+      "engraving",
+      "editorial"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#142130",
+      "#356899",
+      "#EDE3D2"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 3,
+      "rows": null
+    },
+    "locked": false,
+    "name": "prussian_etching",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "ostromoukhov",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 6,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "mode": "flow_field",
+      "density": 0.95,
+      "iterations": 8,
+      "line_width": 1.8,
+      "spacing": 5.0,
+      "angle": 45.0,
+      "background": "#EDE3D2",
+      "seed": 21
+    }
+  },
+  "seed": 21,
+  "version": 3
+}

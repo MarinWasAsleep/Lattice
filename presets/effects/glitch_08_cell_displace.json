@@ -1,0 +1,59 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "cell_displace",
+      "params": {
+        "amount_x": 18.0,
+        "amount_y": 10.0,
+        "blend": 1.0,
+        "cells": 40,
+        "channel": "luma"
+      },
+      "stage": "post"
+    }
+  ],
+  "fit_palette": false,
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-01",
+    "description": "The frame displaced by the mean luma of its own 40x40 cells.",
+    "name": "glitch_08_cell_displace",
+    "tags": [
+      "glitch",
+      "cell",
+      "displace"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.0,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 44,
+  "version": 3
+}

@@ -1,0 +1,139 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "midnight_mint",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.95
+      },
+      "stage": "pre",
+      "opacity": 1.0,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "slit_scan",
+      "params": {
+        "orientation": "horizontal",
+        "position": 0.5,
+        "width": 0.18,
+        "curve": "wave"
+      },
+      "stage": "pre",
+      "opacity": 0.62,
+      "blend_mode": "lighten"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_outline",
+      "params": {
+        "thickness": 1,
+        "color_hex": "white",
+        "mode": "edges",
+        "threshold": 0.36
+      },
+      "stage": "post",
+      "opacity": 0.38,
+      "blend_mode": "screen"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "spacing": 3,
+        "thickness": 1,
+        "darkness": 0.14
+      },
+      "stage": "post",
+      "opacity": 0.55,
+      "blend_mode": "multiply"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Bioluminescent sonar terminal: Turing colonies and lighten-blended wave slit-scan drawn in geometric circles.",
+    "name": "Mint Turing Scan",
+    "tags": [
+      "terminal",
+      "glyph",
+      "turing_pattern",
+      "slit_scan",
+      "midnight_mint",
+      "lighten",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#050A18",
+      "#10324A",
+      "#2C7A79",
+      "#7FD6B4",
+      "#EBFFF4"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "sonar_mint",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "turing_pattern",
+    "auto_levels": true,
+    "black_point": 0.04,
+    "white_point": 0.92,
+    "brightness": 0.16,
+    "color_metric": "oklab",
+    "contrast": 0.28,
+    "fit_palette": false,
+    "gamma": 1.45,
+    "max_side": null,
+    "params": {
+      "scale": 8.0,
+      "iterations": 10,
+      "contrast": 0.62,
+      "seed": 110,
+      "strength": 0.9
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#050A18",
+      "fg": "#7FD6B4",
+      "mode": "fg_colour",
+      "ramp": "●◉◍◎○· ",
+      "brightness_matched": true,
+      "edges": true,
+      "edge_threshold": 0.28,
+      "character_offset": 0
+    }
+  },
+  "seed": 110,
+  "version": 3
+}

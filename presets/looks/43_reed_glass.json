@@ -1,0 +1,98 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "photocopy",
+      "params": {
+        "threshold": 0.46,
+        "contrast": 0.62,
+        "toner_bleed": 0.16,
+        "dust": 0.18,
+        "seed": 215
+      },
+      "stage": "post",
+      "opacity": 0.62,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "fluted_glass",
+      "params": {
+        "flutes": 28,
+        "distortion": 0.42,
+        "angle": 0.0,
+        "frost": 0.18
+      },
+      "stage": "post",
+      "opacity": 0.88,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.16,
+        "size": 1.2,
+        "halation": 0.0,
+        "monochrome": true,
+        "seed": 215
+      },
+      "stage": "post",
+      "opacity": 0.7,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Monochrome architectural photocopy refracted through vertical reeded glass ribs.",
+    "name": "Reed Glass",
+    "tags": [
+      "broken",
+      "fluted_glass",
+      "photocopy",
+      "monochrome",
+      "editorial"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": true,
+    "black_point": 0.06,
+    "white_point": 0.92,
+    "bw_mixer": [
+      0.3,
+      0.59,
+      0.11
+    ],
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.24,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 215,
+  "version": 3
+}

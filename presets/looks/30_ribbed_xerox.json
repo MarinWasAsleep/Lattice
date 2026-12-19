@@ -1,0 +1,128 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "photocopy",
+      "params": {
+        "threshold": 0.36,
+        "contrast": 0.7,
+        "toner_bleed": 0.28,
+        "dust": 0.24,
+        "seed": 102
+      },
+      "stage": "pre",
+      "opacity": 0.58,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "rust_cream",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.88
+      },
+      "stage": "pre",
+      "opacity": 0.92,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "fluted_glass",
+      "params": {
+        "flutes": 36,
+        "distortion": 0.34,
+        "angle": 0.0,
+        "frost": 0.14
+      },
+      "stage": "post",
+      "opacity": 0.62,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.18,
+        "size": 1.3,
+        "halation": 0.08,
+        "monochrome": true,
+        "seed": 102
+      },
+      "stage": "post",
+      "opacity": 0.7,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Warm oxide xerox refracted through semi-transparent fluted glass ribs with IGN toner grain.",
+    "name": "Ribbed Xerox",
+    "tags": [
+      "print",
+      "photocopy",
+      "fluted_glass",
+      "ign",
+      "rust",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#161311",
+      "#8C3218",
+      "#D98A55",
+      "#F5EBDA"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 4,
+      "rows": null
+    },
+    "locked": false,
+    "name": "oxide_apricot",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "interleaved_gradient_noise",
+    "auto_levels": true,
+    "black_point": 0.06,
+    "white_point": 0.92,
+    "brightness": 0.05,
+    "color_metric": "oklab",
+    "contrast": 0.22,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 1.05,
+      "strength": 0.95
+    },
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 102,
+  "version": 3
+}

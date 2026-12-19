@@ -1,0 +1,110 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "forest_moss",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.65
+      },
+      "stage": "pre",
+      "opacity": 0.85,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_outline",
+      "params": {
+        "thickness": 1,
+        "color_hex": "black",
+        "mode": "edges",
+        "threshold": 0.38
+      },
+      "stage": "post",
+      "opacity": 0.55,
+      "blend_mode": "multiply"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Luminance-steered Turing reaction-diffusion rendered as luma-sized PETSCII blocks on cool off-white paper.",
+    "name": "Turing Bio-Grid",
+    "tags": [
+      "arcade",
+      "glyph",
+      "petscii",
+      "turing_pattern",
+      "size_by_luma",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#151817",
+      "#4E6B33",
+      "#8C7A5B",
+      "#F0F2ED"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 4,
+      "rows": null
+    },
+    "locked": false,
+    "name": "moss_petscii",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "turing_pattern",
+    "auto_levels": true,
+    "black_point": 0.04,
+    "white_point": 0.95,
+    "brightness": 0.0,
+    "color_metric": "oklab",
+    "contrast": 0.24,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "scale": 10.0,
+      "iterations": 8,
+      "contrast": 0.55,
+      "seed": 103,
+      "strength": 0.85
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#F0F2ED",
+      "fg": "#151817",
+      "mode": "fg_colour",
+      "ramp": "█▀▄▌▐▖▗▝▘· ",
+      "brightness_matched": true,
+      "size_by_luma": true,
+      "edges": false,
+      "character_offset": 0
+    }
+  },
+  "seed": 103,
+  "version": 3
+}

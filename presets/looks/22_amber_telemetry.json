@@ -1,0 +1,112 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "custom",
+        "stops": 4,
+        "color_1": "#140C1C",
+        "color_2": "#FF6B35",
+        "color_3": "#FFA300",
+        "color_4": "#FFF1E8",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 1.0
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "spacing": 3,
+        "thickness": 1,
+        "darkness": 0.14
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "threshold": 0.25,
+        "radius": 4.5,
+        "intensity": 1.6
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Three-stage amber monitor: Bayer dither fed into edge-aware ASCII glyphs with phosphor scanlines and warm bloom.",
+    "name": "Amber Telemetry",
+    "tags": [
+      "terminal",
+      "glyph",
+      "dither",
+      "glitch",
+      "amber",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B0C",
+      "#9A4200",
+      "#E87A00",
+      "#FFB000",
+      "#FFF0B8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "amber_phosphor",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_8",
+    "auto_levels": true,
+    "brightness": 0.22,
+    "color_metric": "srgb",
+    "contrast": 0.35,
+    "fit_palette": false,
+    "gamma": 1.55,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#0B0B0C",
+      "fg": "#FFB000",
+      "mode": "fg_colour",
+      "ramp": "MW@0#=+:-. ",
+      "brightness_matched": true,
+      "edges": true,
+      "edge_threshold": 0.24
+    }
+  },
+  "seed": 22,
+  "version": 3
+}

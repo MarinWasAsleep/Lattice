@@ -1,0 +1,124 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "amber_slate",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.92
+      },
+      "stage": "pre",
+      "opacity": 1.0,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "spacing": 4,
+        "thickness": 1,
+        "darkness": 0.14
+      },
+      "stage": "post",
+      "opacity": 0.65,
+      "blend_mode": "multiply"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.14,
+        "size": 1.1,
+        "halation": 0.22,
+        "monochrome": false,
+        "seed": 105
+      },
+      "stage": "post",
+      "opacity": 0.7,
+      "blend_mode": "screen"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "CP437 block archive pairing cold slate shadows and glowing amber highlights over a coherent simplex noise field.",
+    "name": "DOS Archive",
+    "tags": [
+      "terminal",
+      "glyph",
+      "cp437",
+      "simplex_noise",
+      "amber_slate",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#12171B",
+      "#31424F",
+      "#6F8391",
+      "#CF7F35",
+      "#F6E2B8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "slate_amber_dos",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "simplex_noise",
+    "auto_levels": true,
+    "black_point": 0.04,
+    "white_point": 0.96,
+    "brightness": 0.12,
+    "color_metric": "oklab",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.35,
+    "max_side": null,
+    "params": {
+      "scale": 14.0,
+      "spread": 0.9,
+      "seed": 105,
+      "strength": 0.85
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#12171B",
+      "fg": "#CF7F35",
+      "mode": "fg_colour",
+      "ramp": "█▄▓▒░▀· ",
+      "brightness_matched": true,
+      "edges": true,
+      "edge_threshold": 0.26,
+      "character_offset": 0
+    }
+  },
+  "seed": 105,
+  "version": 3
+}

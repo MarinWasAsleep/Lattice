@@ -1,0 +1,130 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "gradient_map",
+        "gradient_map": "blood_moon",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.94
+      },
+      "stage": "pre",
+      "opacity": 0.95,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_sort",
+      "params": {
+        "black": 0.14,
+        "brightness": 0.42,
+        "white": 0.88,
+        "direction": "angle",
+        "angle": 112.0,
+        "key": "luma"
+      },
+      "stage": "pre",
+      "opacity": 0.78,
+      "blend_mode": "normal"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "fluted_glass",
+      "params": {
+        "flutes": 24,
+        "distortion": 0.42,
+        "angle": 32.0,
+        "frost": 0.12
+      },
+      "stage": "post",
+      "opacity": 0.42,
+      "blend_mode": "difference"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "film_grain",
+      "params": {
+        "amount": 0.2,
+        "size": 1.3,
+        "halation": 0.32,
+        "monochrome": false,
+        "seed": 109
+      },
+      "stage": "post",
+      "opacity": 0.75,
+      "blend_mode": "overlay"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-19",
+    "description": "Blood moon pixel sort sliced by angled fluted glass in difference blend for obsidian-crimson interference.",
+    "name": "Eclipse Glass",
+    "tags": [
+      "broken",
+      "fluted_glass",
+      "pixel_sort",
+      "blood_moon",
+      "difference",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#090305",
+      "#40050F",
+      "#8E0E22",
+      "#D9524A",
+      "#F7C9A8"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "blood_eclipse",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "r2_sequence",
+    "auto_levels": true,
+    "black_point": 0.06,
+    "white_point": 0.92,
+    "brightness": 0.0,
+    "color_metric": "oklab",
+    "contrast": 0.28,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "spread": 1.05,
+      "strength": 0.92
+    },
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 109,
+  "version": 3
+}
