@@ -1,0 +1,80 @@
+{
+  "app": "glitch",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "pixel_sort",
+      "params": {
+        "angle": 35.0,
+        "black": 0.05,
+        "brightness": 0.28,
+        "direction": "angle",
+        "key": "luma",
+        "white": 0.9
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "chromatic_aberration",
+      "params": {
+        "amount": 2.5
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.06,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "A 35-degree pixel sort that drags the midtones into diagonal streaks, with a chromatic fringe and fine grain over a slightly harder contrast.",
+    "name": "Pixel Sort Diagonal",
+    "tags": [
+      "glitch",
+      "pixel-sort",
+      "diagonal",
+      "grain",
+      "chromatic"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": null,
+  "pipeline": {
+    "algorithm": null,
+    "auto_levels": false,
+    "brightness": 0.02,
+    "color_metric": "srgb",
+    "contrast": 0.15,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 1,
+    "pre_blur": 0.0,
+    "saturation": 0.05
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 35,
+  "version": 3
+}

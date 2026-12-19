@@ -1,0 +1,72 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.05,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "Two inks on warm paper: charcoal and one signal red, ordered by Bayer 8 so the red stays a small, deliberate accent.",
+    "name": "Accent Rouge Riso",
+    "tags": [
+      "dither",
+      "bayer",
+      "riso",
+      "two-ink",
+      "signal-red"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141117",
+      "#D7242B",
+      "#F4F1EA"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 3,
+      "rows": null
+    },
+    "locked": false,
+    "name": "riso_red",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_8",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.15,
+    "fit_palette": true,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 6,
+  "version": 3
+}

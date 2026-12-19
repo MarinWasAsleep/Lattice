@@ -1,0 +1,72 @@
+{
+  "app": "glyph",
+  "effects": [],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-14",
+    "description": "A net transparent type sticker: bold ASCII glyphs cut from a vivid high-contrast palette with no paper behind them.",
+    "name": "Glyph Sticker",
+    "tags": [
+      "transparent",
+      "glyph",
+      "sticker",
+      "terminal",
+      "vivid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#7A00FF",
+      "#FF2D87",
+      "#FF8A00",
+      "#FFE600",
+      "#00E5FF"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 5,
+      "rows": null
+    },
+    "locked": false,
+    "name": "vivid_sticker",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "atkinson",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "serpentine": true,
+      "strength": 1.0
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "transparent",
+      "fg": "#FFFFFF",
+      "invert": true,
+      "mode": "palette",
+      "ramp": "█▓▒░@%#*+=-:. "
+    }
+  },
+  "seed": 26,
+  "version": 3
+}

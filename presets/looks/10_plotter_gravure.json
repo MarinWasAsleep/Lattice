@@ -1,0 +1,88 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "color_1": "#140C1C",
+        "color_2": "#222034",
+        "color_3": "#E63946",
+        "color_4": "#FFF1E8",
+        "invert": false,
+        "mode": "gradient",
+        "source": "custom",
+        "stops": 4,
+        "strength": 1.0
+      },
+      "stage": "pre"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "Ostromoukhov quantised to ink and one signal red, drawn by the plotter as 45-degree hatching on warm paper: the shadows cut in black, the light cut in red, a woodcut by pen.",
+    "name": "Plotter Gravure",
+    "tags": [
+      "dither",
+      "plotter",
+      "hatching",
+      "woodcut",
+      "two-ink"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#16181C",
+      "#C50708"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 2,
+      "rows": null
+    },
+    "locked": false,
+    "name": "ink_and_signal",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "ostromoukhov",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.2,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "strength": 1.0
+    },
+    "pixel_size": 8,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "plotter",
+    "style": {
+      "angle": 45.0,
+      "background": "#F4EFE6",
+      "density": 0.9,
+      "line_width": 2.0,
+      "mode": "hatching",
+      "seed": 0,
+      "spacing": 6.0
+    }
+  },
+  "seed": 10,
+  "version": 3
+}

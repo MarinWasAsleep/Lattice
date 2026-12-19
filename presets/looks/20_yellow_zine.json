@@ -1,0 +1,89 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "recolor",
+      "params": {
+        "source": "custom",
+        "stops": 3,
+        "color_1": "#000000",
+        "color_2": "#D04648",
+        "color_3": "#FFEC27",
+        "mode": "gradient",
+        "invert": false,
+        "strength": 0.9
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "noise",
+      "params": {
+        "amount": 0.08,
+        "monochrome": true
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Street flyer printed on cadmium yellow stock: charcoal Atkinson grain, signal-red midtones and photocopier dust.",
+    "name": "Yellow Zine",
+    "tags": [
+      "print",
+      "dither",
+      "zine",
+      "yellow",
+      "poster",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#141117",
+      "#C50708",
+      "#F4D11B"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 3,
+      "rows": null
+    },
+    "locked": false,
+    "name": "cadmium_zine",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_4",
+    "auto_levels": true,
+    "brightness": 0.05,
+    "color_metric": "srgb",
+    "contrast": 0.35,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 2,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 20,
+  "version": 3
+}

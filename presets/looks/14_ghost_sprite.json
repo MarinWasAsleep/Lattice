@@ -1,0 +1,98 @@
+{
+  "app": "dither",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "echo",
+      "params": {
+        "count": 3,
+        "decay": 0.6,
+        "offset_x": 28,
+        "offset_y": -5,
+        "colour_fade": 0.3
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "posterize",
+      "params": {
+        "levels": 7
+      },
+      "stage": "pre"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "scanlines",
+      "params": {
+        "spacing": 4,
+        "thickness": 1,
+        "darkness": 0.28
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-13",
+    "description": "Tired 8-bit home computer: echoing silhouettes quantised into indigo, teal and olive pixels with scanlines.",
+    "name": "Ghost Sprite",
+    "tags": [
+      "arcade",
+      "dither",
+      "echo",
+      "8bit",
+      "hybrid"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B12",
+      "#352879",
+      "#6C5EB5",
+      "#70A4B2",
+      "#9A6759",
+      "#B8C76F"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 6,
+      "rows": null
+    },
+    "locked": false,
+    "name": "breadbin_dusk",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "bayer_2",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {},
+    "pixel_size": 5,
+    "pre_blur": 0.0,
+    "saturation": 0.15
+  },
+  "renderer": {
+    "name": "pixel",
+    "style": {}
+  },
+  "seed": 14,
+  "version": 3
+}

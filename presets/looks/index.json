@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "families": [
+    "arcade",
+    "print",
+    "terminal",
+    "tape",
+    "broken"
+  ],
+  "looks": [
+    {
+      "id": "pocket_green",
+      "name": "Pocket Green",
+      "family": "arcade",
+      "path": "presets/01_gameboy.json",
+      "aliases": [
+        "gameboy",
+        "floyd_steinberg"
+      ]
+    },
+    {
+      "id": "cartridge_candy",
+      "name": "Cartridge Candy",
+      "family": "arcade",
+      "path": "presets/02_pico8_bayer.json",
+      "aliases": [
+        "pico8",
+        "bayer"
+      ]
+    },
+    {
+      "id": "cyan_motel",
+      "name": "Cyan Motel",
+      "family": "arcade",
+      "path": "presets/03_blue_noise_cga.json",
+      "aliases": [
+        "blue noise",
+        "cga"
+      ]
+    },
+    {
+      "id": "floppy_quest",
+      "name": "Floppy Quest",
+      "family": "arcade",
+      "path": "presets/05_ega_riemersma.json",
+      "aliases": [
+        "ega",
+        "riemersma"
+      ]
+    },
+    {
+      "id": "vector_storm",
+      "name": "Vector Storm",
+      "family": "arcade",
+      "path": "presets/looks/12_vector_storm.json",
+      "aliases": [
+        "vector",
+        "vectrex",
+        "neon",
+        "synth",
+        "plotter"
+      ]
+    },
+    {
+      "id": "marquee_bulbs",
+      "name": "Marquee Bulbs",
+      "family": "arcade",
+      "path": "presets/looks/13_marquee_bulbs.json",
+      "aliases": [
+        "led",
+        "scoreboard",
+        "bulbs",
+        "placed"
+      ]
+    },
+    {
+      "id": "ghost_sprite",
+      "name": "Ghost Sprite",
+      "family": "arcade",
+      "path": "presets/looks/14_ghost_sprite.json",
+      "aliases": [
+        "8-bit",
+        "c64",
+        "sprite",
+        "echo"
+      ]
+    },
+    {
+      "id": "copy_shop_3am",
+      "name": "Copy Shop 3AM",
+      "family": "print",
+      "path": "presets/looks/05_photocopie_grain.json",
+      "aliases": [
+        "photocopie",
+        "xerox",
+        "grain"
+      ]
+    },
+    {
+      "id": "red_riso",
+      "name": "Red Riso",
+      "family": "print",
+      "path": "presets/looks/06_accent_rouge_riso.json",
+      "aliases": [
+        "accent rouge",
+        "riso"
+      ]
+    },
+    {
+      "id": "sunday_paper",
+      "name": "Sunday Paper",
+      "family": "print",
+      "path": "presets/04_halftone_print.json",
+      "aliases": [
+        "halftone",
+        "journal",
+        "trame"
+      ]
+    },
+    {
+      "id": "copperplate",
+      "name": "Copperplate",
+      "family": "print",
+      "path": "presets/looks/10_plotter_gravure.json",
+      "aliases": [
+        "plotter",
+        "gravure",
+        "hatching"
+      ]
+    },
+    {
+      "id": "burnt_stencil",
+      "name": "Burnt Stencil",
+      "family": "print",
+      "path": "presets/looks/08_erode_seuil_dur.json",
+      "aliases": [
+        "erode",
+        "seuil dur",
+        "threshold"
+      ]
+    },
+    {
+      "id": "newsprint_cmyk",
+      "name": "Newsprint CMYK",
+      "family": "print",
+      "path": "presets/looks/19_newsprint_cmyk.json",
+      "aliases": [
+        "cmyk",
+        "offset",
+        "newspaper",
+        "halftone"
+      ]
+    },
+    {
+      "id": "yellow_zine",
+      "name": "Yellow Zine",
+      "family": "print",
+      "path": "presets/looks/20_yellow_zine.json",
+      "aliases": [
+        "zine",
+        "punk",
+        "yellow",
+        "cadmium",
+        "poster"
+      ]
+    },
+    {
+      "id": "flow_etching",
+      "name": "Flow Etching",
+      "family": "print",
+      "path": "presets/looks/21_flow_etching.json",
+      "aliases": [
+        "etching",
+        "flow field",
+        "engraving",
+        "prussian"
+      ]
+    },
+    {
+      "id": "braille_stencil",
+      "name": "Braille Stencil",
+      "family": "print",
+      "path": "presets/looks/27_braille_stencil.json",
+      "aliases": [
+        "stencil",
+        "braille",
+        "transparent"
+      ]
+    },
+    {
+      "id": "braille_midnight",
+      "name": "Braille Midnight",
+      "family": "terminal",
+      "path": "presets/looks/03_braille_midnight.json",
+      "aliases": [
+        "braille",
+        "midnight"
+      ]
+    },
+    {
+      "id": "ascii_midnight",
+      "name": "ASCII Midnight",
+      "family": "terminal",
+      "path": "presets/looks/11_ascii_midnight.json",
+      "aliases": [
+        "ascii",
+        "midnight",
+        "ramp"
+      ]
+    },
+    {
+      "id": "ascii_pocket",
+      "name": "ASCII Pocket",
+      "family": "terminal",
+      "path": "lattice/modes/glyph/presets/01_ascii_gameboy.json",
+      "aliases": [
+        "ascii",
+        "gameboy"
+      ]
+    },
+    {
+      "id": "braille_ash",
+      "name": "Braille Ash",
+      "family": "terminal",
+      "path": "lattice/modes/glyph/presets/03_braille_grey.json",
+      "aliases": [
+        "braille",
+        "grey"
+      ]
+    },
+    {
+      "id": "block_mosaic",
+      "name": "Block Mosaic",
+      "family": "terminal",
+      "path": "lattice/modes/glyph/presets/04_quadrant_dither.json",
+      "aliases": [
+        "quadrant",
+        "dither"
+      ]
+    },
+    {
+      "id": "small_print",
+      "name": "Small Print",
+      "family": "terminal",
+      "path": "lattice/modes/glyph/presets/06_text_halftone.json",
+      "aliases": [
+        "text",
+        "halftone"
+      ]
+    },
+    {
+      "id": "amber_telemetry",
+      "name": "Amber Telemetry",
+      "family": "terminal",
+      "path": "presets/looks/22_amber_telemetry.json",
+      "aliases": [
+        "amber",
+        "phosphor",
+        "ascii",
+        "telemetry",
+        "monitor"
+      ]
+    },
+    {
+      "id": "cobalt_wire",
+      "name": "Cobalt Wire",
+      "family": "terminal",
+      "path": "presets/looks/23_cobalt_wire.json",
+      "aliases": [
+        "blueprint",
+        "sextant",
+        "cad",
+        "cyanotype",
+        "technical"
+      ]
+    },
+    {
+      "id": "glyph_sticker",
+      "name": "Glyph Sticker",
+      "family": "terminal",
+      "path": "presets/looks/26_glyph_sticker.json",
+      "aliases": [
+        "sticker",
+        "glyph",
+        "transparent"
+      ]
+    },
+    {
+      "id": "night_tape",
+      "name": "Night Tape",
+      "family": "tape",
+      "path": "presets/looks/09_vhs_nocturne.json",
+      "aliases": [
+        "vhs",
+        "nocturne"
+      ]
+    },
+    {
+      "id": "worn_rental",
+      "name": "Worn Rental",
+      "family": "tape",
+      "path": "lattice/modes/glitch/presets/03_vhs_ep.json",
+      "aliases": [
+        "vhs",
+        "ep"
+      ]
+    },
+    {
+      "id": "late_broadcast",
+      "name": "Late Broadcast",
+      "family": "tape",
+      "path": "lattice/modes/glitch/presets/04_ntsc_clean.json",
+      "aliases": [
+        "ntsc",
+        "clean"
+      ]
+    },
+    {
+      "id": "tube_glow",
+      "name": "Tube Glow",
+      "family": "tape",
+      "path": "lattice/modes/glitch/presets/08_crt_finish.json",
+      "aliases": [
+        "crt",
+        "scanlines"
+      ]
+    },
+    {
+      "id": "cctv_loop",
+      "name": "CCTV Loop",
+      "family": "tape",
+      "path": "presets/looks/15_cctv_loop.json",
+      "aliases": [
+        "surveillance",
+        "security",
+        "cctv",
+        "monochrome"
+      ]
+    },
+    {
+      "id": "night_vision",
+      "name": "Night Vision",
+      "family": "tape",
+      "path": "presets/looks/16_night_vision.json",
+      "aliases": [
+        "night vision",
+        "camcorder",
+        "emerald",
+        "half block"
+      ]
+    },
+    {
+      "id": "negative_reel",
+      "name": "Negative Reel",
+      "family": "tape",
+      "path": "presets/looks/17_negative_reel.json",
+      "aliases": [
+        "inverted",
+        "telecine",
+        "negative",
+        "xray"
+      ]
+    },
+    {
+      "id": "signal_tunnel",
+      "name": "Signal Tunnel",
+      "family": "tape",
+      "path": "presets/looks/18_signal_tunnel.json",
+      "aliases": [
+        "video feedback",
+        "video art",
+        "synth",
+        "tunnel"
+      ]
+    },
+    {
+      "id": "crimson_rite",
+      "name": "Crimson Rite",
+      "family": "broken",
+      "path": "presets/looks/01_script_slayer_crimson.json",
+      "aliases": [
+        "script slayer",
+        "crimson"
+      ]
+    },
+    {
+      "id": "acid_rite",
+      "name": "Acid Rite",
+      "family": "broken",
+      "path": "presets/looks/02_script_slayer_acid.json",
+      "aliases": [
+        "script slayer",
+        "acid"
+      ]
+    },
+    {
+      "id": "diagonal_melt",
+      "name": "Diagonal Melt",
+      "family": "broken",
+      "path": "presets/looks/04_pixelsort_diagonal.json",
+      "aliases": [
+        "pixelsort",
+        "pixel sort",
+        "diagonal"
+      ]
+    },
+    {
+      "id": "thermal_ghost",
+      "name": "Thermal Ghost",
+      "family": "broken",
+      "path": "presets/looks/07_thermique_ghost.json",
+      "aliases": [
+        "thermique",
+        "thermal",
+        "infrared",
+        "lut"
+      ]
+    },
+    {
+      "id": "channel_rift",
+      "name": "Channel Rift",
+      "family": "broken",
+      "path": "lattice/modes/glitch/presets/05_channel_rift.json",
+      "aliases": [
+        "channel",
+        "rift",
+        "rgb"
+      ]
+    },
+    {
+      "id": "afterimage",
+      "name": "Afterimage",
+      "family": "broken",
+      "path": "lattice/modes/glitch/presets/07_feedback_echo.json",
+      "aliases": [
+        "feedback",
+        "echo"
+      ]
+    },
+    {
+      "id": "concrete_drift",
+      "name": "Concrete Drift",
+      "family": "broken",
+      "path": "presets/looks/24_concrete_drift.json",
+      "aliases": [
+        "bytemosh",
+        "brutalist",
+        "blocks",
+        "concrete",
+        "rust"
+      ]
+    },
+    {
+      "id": "prism_fracture",
+      "name": "Prism Fracture",
+      "family": "broken",
+      "path": "presets/looks/25_prism_fracture.json",
+      "aliases": [
+        "placed",
+        "mosaic",
+        "pixelsort",
+        "fracture",
+        "prism"
+      ]
+    },
+    {
+      "id": "aura_sort",
+      "name": "Aura Sort",
+      "family": "broken",
+      "path": "presets/looks/28_aura_sort.json",
+      "aliases": [
+        "aura",
+        "pixel sort",
+        "glow",
+        "transparent"
+      ]
+    }
+  ]
+}

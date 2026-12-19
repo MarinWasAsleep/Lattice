@@ -1,0 +1,98 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "intensity": 0.55,
+        "radius": 3.0,
+        "threshold": 0.6
+      },
+      "stage": "post"
+    },
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "chromatic_aberration",
+      "params": {
+        "amount": 1.0
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "An ASCII ramp read as midnight colour: deep blues and a cyan signal, one red punctum, contours snapped to edge glyphs.",
+    "name": "ASCII Midnight",
+    "tags": [
+      "glyph",
+      "ascii",
+      "midnight",
+      "cyan",
+      "signal-red"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B0C",
+      "#101B3A",
+      "#1B3A6B",
+      "#2A5BA8",
+      "#29ADFF",
+      "#7FD4FF",
+      "#C50708",
+      "#F7F6F4"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "locked": false,
+    "name": "midnight_signal",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "atkinson",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "serpentine": true,
+      "strength": 1.0
+    },
+    "pixel_size": 6,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "glyph_ramp",
+    "style": {
+      "bg": "#0B0B0C",
+      "brightness_matched": true,
+      "edge_threshold": 0.28,
+      "edges": true,
+      "fg": "#29ADFF",
+      "mode": "fg_colour",
+      "ramp": "@%#*+=-:. "
+    }
+  },
+  "seed": 0,
+  "version": 3
+}

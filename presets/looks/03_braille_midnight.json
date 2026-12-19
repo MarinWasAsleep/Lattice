@@ -1,0 +1,87 @@
+{
+  "app": "glyph",
+  "effects": [
+    {
+      "enabled": true,
+      "mask": null,
+      "name": "glow",
+      "params": {
+        "intensity": 0.8,
+        "radius": 4.0,
+        "threshold": 0.55
+      },
+      "stage": "post"
+    }
+  ],
+  "fonts": {},
+  "masks": {},
+  "meta": {
+    "author": "Lattice",
+    "created": "2026-12-12",
+    "description": "Braille cells lit as colour on a midnight canvas: deep blues and a cyan glow, with one signal red that picks out the warm rock.",
+    "name": "Braille Midnight",
+    "tags": [
+      "glyph",
+      "braille",
+      "midnight",
+      "cyan",
+      "signal-red"
+    ],
+    "thumbnail": ""
+  },
+  "output": {
+    "dpi": null,
+    "scale": 1,
+    "width": null
+  },
+  "palette": {
+    "colors": [
+      "#0B0B0C",
+      "#101B3A",
+      "#1B3A6B",
+      "#2A5BA8",
+      "#29ADFF",
+      "#7FD4FF",
+      "#C50708",
+      "#F7F6F4"
+    ],
+    "extract": {
+      "from": "image",
+      "n_colors": 8,
+      "rows": null
+    },
+    "locked": false,
+    "name": "midnight_signal",
+    "order": null,
+    "source": "custom"
+  },
+  "pipeline": {
+    "algorithm": "atkinson",
+    "auto_levels": true,
+    "brightness": 0.0,
+    "color_metric": "srgb",
+    "contrast": 0.25,
+    "fit_palette": false,
+    "gamma": 1.0,
+    "max_side": null,
+    "params": {
+      "serpentine": true,
+      "strength": 1.0
+    },
+    "pixel_size": 6,
+    "pre_blur": 0.0,
+    "saturation": 0.0
+  },
+  "renderer": {
+    "name": "braille",
+    "style": {
+      "bg": "#0B0B0C",
+      "fg": "#29ADFF",
+      "invert": true,
+      "mode": "fg_colour",
+      "threshold": 0.48
+    }
+  },
+  "seed": 3,
+  "version": 3
+}
